@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool: a calm night-shift control desk for one freelancer
+   IDEA a hosting panel's site board, with a ledger of monthly fees under it
+   PICTURE the live board of site cards; on Billing, six months of collected vs billed bars
+   COLOUR near-black ground, white ink, electric blue for actions and marks, steel blue for structure, red only for overdue
+   TYPE Inter Tight 300 for title and figures + Inter for text
+   LAYOUT top band: title, four figures, tabs; the active board fills the width; phone stacks */
+:root{color-scheme:dark;--bg:#07090e;--pn:#0f141d;--ln:#1e2736;--ink:#fff;--mut:#a9b6cc;--dusk:#3f5f9e;--rose:#4f8dff;--onrose:#020814;--red:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-bottom:1px solid var(--ln);padding-bottom:0}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+h1{font:300 clamp(34px,5vw,48px)/1.05 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h2{font:500 24px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.01em;margin:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:14px;overflow:hidden;margin:22px 0 10px}
+.fg{background:var(--pn);padding:14px 18px}
+.fg b{display:block;font:300 clamp(28px,4vw,38px)/1.15 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.fg span{display:block;color:var(--mut);font-size:14px}
+.fg.alert b{color:var(--red)}
+.top{background:linear-gradient(180deg,#0b1730 0%,var(--bg) 100%)}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{color:var(--mut);text-decoration:none;padding:12px 16px;border-bottom:2px solid transparent;font-weight:500;white-space:nowrap;min-height:44px}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--rose)}
+.tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.sp{flex:1}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
+textarea{resize:vertical}
+.tool input[type=search]{flex:1 1 220px;width:auto}
+.tool select,.tool input[type=month]{width:auto}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+button,.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--rose);background:var(--rose);color:var(--onrose);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{filter:brightness(1.08)}
+button:active,.btn:active{transform:translateY(1px)}
+.ghost{background:transparent;color:var(--ink);border-color:var(--ln)}
+.ghost:hover{border-color:var(--dusk);filter:none}
+button:disabled{opacity:.5;cursor:default}
+.hint{font-size:14px;color:var(--mut);margin:-6px 0 16px}
+.note{border:1px solid var(--rose);color:var(--ink);border-radius:12px;padding:12px 16px;margin:16px 0 0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{margin:0;font:500 19px/1.25 'Inter Tight',Inter,sans-serif}
+.dom{color:var(--mut);font-size:14px;overflow-wrap:anywhere;text-decoration:none}
+a.dom:hover{color:var(--ink);text-decoration:underline}
+.chip{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--ln);color:var(--mut);white-space:nowrap}
+.chip.cf{border-color:var(--rose);color:var(--rose)}
+.chip.sg{border-color:var(--dusk);color:var(--ink)}
+.meta{font-size:14px;color:var(--mut);margin:0}
+.nt{font-size:14px;margin:0;color:var(--ink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dusk);margin-right:7px;vertical-align:1px}
+.dot.Live{background:var(--ink)}
+.dot.Building{background:var(--rose)}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links .btn{font-size:14px;padding:0 12px}
+.cf2{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--ln);padding-top:10px;margin-top:auto}
+.rens{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--mut)}
+.ren{white-space:nowrap}
+.ren.warn b{color:var(--rose)}
+.ren.bad b{color:var(--red)}
+.empty{grid-column:1/-1;padding:36px 20px;text-align:center;color:var(--mut);border:1px dashed var(--ln);border-radius:14px}
+.billtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 32px;align-items:end;margin-bottom:26px}
+.billtop p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;height:200px;align-items:end}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.cv{font-size:13px;color:var(--mut);white-space:nowrap;margin-bottom:4px}
+.trk{width:min(56px,80%);background:color-mix(in srgb,var(--dusk) 32%,transparent);border-radius:6px 6px 0 0;display:flex;align-items:flex-end;overflow:hidden;min-height:2px}
+.fil{width:100%;background:var(--rose);transition:height .5s ease}
+.cl{font-size:13px;color:var(--mut);margin-top:6px;white-space:nowrap}
+.col.on .cl{color:var(--ink);font-weight:600}
+.key{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--rose)}
+.key i.b{background:color-mix(in srgb,var(--dusk) 32%,transparent)}
+h4{font:500 17px/1.3 'Inter Tight',Inter,sans-serif;margin:28px 0 8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--ln)}
+td{padding:12px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+td small{display:block;color:var(--mut);font-size:13px}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.acts button{min-height:40px;padding:0 12px;font-size:14px}
+.st{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;font-weight:600;white-space:nowrap}
+.st.paid{border:1px solid var(--ln)}
+.st.due{background:color-mix(in srgb,var(--dusk) 38%,transparent)}
+.st.overdue{background:var(--red);color:#1a0505}
+.sample{font-size:13px;color:var(--mut);margin-top:14px}
+dialog{background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:16px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(2,5,12,.75)}
+#dform{padding:22px;display:flex;flex-direction:column;gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld span{font-size:14px;color:var(--mut)}
+.full{grid-column:1/-1}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;grid-column:1/-1;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--rose)}
+.dacts,.row{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100vw - 32px);z-index:9}
+.toast.on{opacity:1}
+body:not([data-auth=in]) #figs,body:not([data-auth=in]) .tabs,body:not([data-auth=in]) .hbtns,body:not([data-auth=in]) #v-sites,body:not([data-auth=in]) #v-billing,body:not([data-auth=in]) #v-clients{display:none!important}
+#login{display:none}
+body[data-auth=out] #login{display:block}
+.lg{max-width:420px;display:flex;flex-direction:column;gap:14px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:24px}
+.err{color:var(--red);margin:0;font-size:14px;min-height:1.2em}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){.billtop{grid-template-columns:1fr}}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;text-align:left;flex:none}.stack td.ac::before{content:none}.stack td.ac{justify-content:flex-end}.chart{gap:4px}}
+@media(prefers-reduced-motion:reduce){.fil,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="hrow"><h1>Site desk</h1><div class="hbtns"><button class="ghost" data-act="backup">Backup</button><button class="ghost" data-act="settings">Settings</button><button class="ghost" data-act="signout">Sign out</button></div></div>
+  <div class="figs" id="figs"></div>
+  <nav class="tabs" aria-label="Views"><a href="#sites" id="t-sites">Sites</a><a href="#billing" id="t-billing">Billing</a><a href="#clients" id="t-clients">Clients</a></nav>
+</div></header>
+<main class="band"><div class="wrap">
+  <div id="note" class="note" hidden></div>
+  <section id="login">
+    <form id="loginForm" class="lg"><h2>Sign in</h2><p class="meta">Only your account can open Site Desk.</p>
+      <label class="fld" for="em"><span>Email</span><input id="em" type="email" autocomplete="username" required></label>
+      <label class="fld" for="pw"><span>Password</span><input id="pw" type="password" autocomplete="current-password" required></label>
+      <button id="loginBtn" type="submit">Sign in</button><p id="loginErr" class="err" role="alert"></p></form>
+  </section>
+  <section id="v-sites">
+    <div class="tool">
+      <input type="search" id="q" placeholder="Search sites, domains, clients" aria-label="Search sites">
+      <select id="hostF" aria-label="Filter by hosting"><option value="">All hosting</option><option>Cloudflare</option><option>SiteGround</option><option>Vercel</option><option>Other</option></select>
+      <button data-act="add-site">Add site</button>
+    </div>
+    <p class="hint" id="cfHint" hidden>Add your Cloudflare account ID in Settings and the Cloudflare buttons open each site's zone directly.</p>
+    <div class="grid" id="siteGrid"></div>
+  </section>
+  <section id="v-billing" hidden>
+    <div class="billtop">
+      <div><h2 id="billHead">Billing</h2><p id="billSub"></p></div>
+      <div><div class="chart" id="chart"></div><div class="key"><span><i></i>Collected</span><span><i class="b"></i>Billed</span></div></div>
+    </div>
+    <div class="tool">
+      <input type="month" id="month" aria-label="Billing month">
+      <button data-act="gen">Create this month's invoices</button>
+      <span class="sp"></span>
+      <button class="ghost" data-act="add-inv">One-off invoice</button>
+      <button class="ghost" data-act="csv">Export CSV</button>
+    </div>
+    <div id="invTable"></div>
+    <div id="older"></div>
+    <p class="sample" id="sampleNote" hidden>The fees and payments here are sample entries. Edit or delete them and add your real clients.</p>
+  </section>
+  <section id="v-clients" hidden>
+    <div class="tool"><h2 class="sp">Clients</h2><button data-act="add-client">Add client</button></div>
+    <div id="clTable"></div>
+  </section>
+</div></main>
+<dialog id="dlg"><form id="dform" novalidate>
+  <div id="dlgBody"></div>
+  <div class="dacts"><button type="button" class="ghost" id="dlgDel" data-act="del">Delete</button><span class="sp"></span><button type="button" class="ghost" id="dlgCancel" data-act="close">Cancel</button><button type="submit" id="dlgSave">Save</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const TODAY=ymd(new Date()),THIS=TODAY.slice(0,7);
+const S={sites:[],clients:[],invoices:[],settings:{}};
+let db=null,month=THIS,loaded=false,onSave=null,onDel=null,delArm=false,curFields=[];
+const cur=()=>(S.settings.currency||'RM').slice(0,6);
+const money=n=>cur()+' '+(Number(n)||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const short=n=>n>=1000?cur()+' '+(n/1000).toFixed(n>=10000?0:1)+'k':cur()+' '+Math.round(n);
+const sum=a=>a.reduce((t,i)=>t+(Number(i.amount)||0),0);
+const isD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
+const days=d=>isD(d)?Math.round((new Date(d+'T00:00:00')-new Date(TODAY+'T00:00:00'))/864e5):null;
+const fmtD=d=>isD(d)?new Date(d+'T00:00:00').toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'}):'–';
+const isP=p=>/^\d{4}-\d{2}$/.test(p||'');
+const mLabel=(p,long)=>{if(!isP(p))return '–';const[y,m]=p.split('-');return new Date(+y,+m-1,1).toLocaleDateString('en-MY',{month:long?'long':'short',year:'numeric'})};
+const addM=(p,k)=>{const[y,m]=p.split('-').map(Number);const d=new Date(y,m-1+k,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+const https=u=>/^https:\/\/[^\s"<>]+$/i.test(u||'')?u:'';
+const normUrl=u=>{u=(u||'').trim();return !u?'':/^[a-z]+:\/\//i.test(u)?u:'https://'+u};
+const cleanDom=d=>(d||'').trim().toLowerCase().replace(/^[a-z]+:\/\//,'').replace(/[\/?#].*$/,'');
+const okDom=d=>/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d);
+const SUF=['com.my','com.sg','org.my','net.my','edu.my','gov.my','co.uk','com.au'];
+const apex=d=>{const p=d.split('.');return SUF.includes(p.slice(-2).join('.'))?p.slice(-3).join('.'):p.slice(-2).join('.')};
+const byName=(a,b)=>String(a.name||'').localeCompare(String(b.name||''));
+const client=id=>S.clients.find(c=>c.id===id);
+const cName=id=>(client(id)||{}).name||'';
+const invState=i=>i.status==='paid'?'paid':(isD(i.due)&&i.due<TODAY?'overdue':'due');
+const badge=i=>{const s=invState(i);return `<span class="st ${s}">${{paid:'Paid',due:'Due',overdue:'Overdue'}[s]}</span>`};
+const need=()=>{if(!db)throw{message:'Storage is not connected in this view.'}};
+const errMsg=e=>(e&&e.message)||'Something went wrong. Try again.';
+let tt;const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)};
+const note=t=>{const el=$('#note');el.textContent=t;el.hidden=!t};
+
+const F={
+ site:[{k:'name',l:'Site name',req:1},{k:'domain',l:'Domain',ph:'example.com'},{k:'clientId',l:'Client',t:'client'},{k:'host',l:'Hosting',t:'sel',o:['Cloudflare','SiteGround','Vercel','Other']},{k:'status',l:'Status',t:'sel',o:['Live','Building','Paused']},{k:'stack',l:'Stack',ph:'WordPress, Cloudflare Pages…'},{k:'cfDns',l:'DNS is managed on Cloudflare',t:'chk'},{k:'domainRenew',l:'Domain renews',t:'date'},{k:'hostRenew',l:'Hosting renews',t:'date'},{k:'admin',l:'Admin link',ph:'Automatic for WordPress'},{k:'cf',l:'Cloudflare link',ph:'Automatic from account ID'},{k:'hostUrl',l:'Hosting panel link',ph:'Automatic for SiteGround'},{k:'repo',l:'Repo link',ph:'github.com/…'},{k:'notes',l:'Notes',t:'area'}],
+ client:[{k:'name',l:'Client or company',req:1},{k:'contact',l:'Contact person'},{k:'phone',l:'WhatsApp number',ph:'60123456789'},{k:'email',l:'Email'},{k:'plan',l:'Monthly fee',t:'num'},{k:'billingDay',l:'Due day of month (1–28)',t:'num'},{k:'active',l:'Bill this client every month',t:'chk'},{k:'notes',l:'Notes',t:'area'}],
+ inv:[{k:'clientId',l:'Client',t:'client',req:1},{k:'period',l:'Month',t:'month'},{k:'item',l:'Description',ph:'Monthly maintenance'},{k:'amount',l:'Amount',t:'num'},{k:'due',l:'Due date',t:'date'}],
+ pay:[{k:'amount',l:'Amount received',t:'num'},{k:'paidOn',l:'Paid on',t:'date'},{k:'method',l:'Method',t:'sel',o:['DuitNow','Bank transfer','Card / online','Cash','Other']},{k:'ref',l:'Reference',ph:'Transaction ID'}],
+ settings:[{k:'cfAccount',l:'Cloudflare account ID',ph:'32 characters, from your dashboard URL'},{k:'currency',l:'Currency label',ph:'RM'}]
+};
+function field(f,v){const id='f_'+f.k,val=v[f.k];let inp;
+ if(f.t==='chk')return `<label class="chk"><input type="checkbox" id="${id}"${val?' checked':''}> ${esc(f.l)}</label>`;
+ if(f.t==='sel')inp=`<select id="${id}">${f.o.map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+ else if(f.t==='client')inp=`<select id="${id}"><option value="">None</option>${[...S.clients].sort(byName).map(c=>`<option value="${esc(c.id)}"${c.id===val?' selected':''}>${esc(c.name)}</option>`).join('')}</select>`;
+ else if(f.t==='area')inp=`<textarea id="${id}" rows="3">${esc(val)}</textarea>`;
+ else inp=`<input id="${id}" type="${{num:'number',date:'date',month:'month'}[f.t]||'text'}"${f.t==='num'?' step="0.01" min="0" inputmode="decimal"':''} value="${esc(val)}" placeholder="${esc(f.ph||'')}">`;
+ return `<label class="fld${f.t==='area'?' full':''}" for="${id}"><span>${esc(f.l)}${f.req?' *':''}</span>${inp}</label>`;
+}
+const dlg=$('#dlg');
+function openForm(title,fields,vals,save,del){onSave=save;onDel=del||null;delArm=false;curFields=fields;
+ $('#dlgBody').innerHTML=`<h2>${esc(title)}</h2><div class="grid2" style="margin-top:14px">${fields.map(f=>field(f,vals||{})).join('')}</div>`;
+ $('#dlgDel').hidden=!del;$('#dlgDel').textContent='Delete';$('#dlgSave').hidden=false;$('#dlgCancel').textContent='Cancel';dlg.showModal()}
+function openInfo(title,html){onSave=null;onDel=null;curFields=[];
+ $('#dlgBody').innerHTML=`<h2 style="margin-bottom:14px">${esc(title)}</h2>${html}`;
+ $('#dlgDel').hidden=true;$('#dlgSave').hidden=true;$('#dlgCancel').textContent='Close';dlg.showModal()}
+$('#dform').addEventListener('submit',async e=>{e.preventDefault();if(!onSave){dlg.close();return}
+ const o={};for(const f of curFields){const el=$('#f_'+f.k);if(!el)continue;o[f.k]=f.t==='chk'?el.checked:f.t==='num'?(el.value===''?null:Number(el.value)):el.value.trim()}
+ const miss=curFields.find(f=>f.req&&!o[f.k]);if(miss){toast(miss.l+' is required');$('#f_'+miss.k).focus();return}
+ const b=$('#dlgSave');b.disabled=true;try{await onSave(o);dlg.close()}catch(err){toast(errMsg(err))}finally{b.disabled=false}});
+
+function siteLinks(s){const dom=cleanDom(s.domain),ok=okDom(dom),L=[];
+ const admin=https(s.admin)||(/wordpress|\bwp\b/i.test(s.stack||'')&&ok?'https://'+dom+'/wp-admin/':'');
+ if(admin)L.push(['Admin',admin]);
+ if(https(s.cf)||s.host==='Cloudflare'||s.cfDns){const a=String(S.settings.cfAccount||'').trim();L.push(['Cloudflare',https(s.cf)||(/^[a-f0-9]{32}$/i.test(a)?'https://dash.cloudflare.com/'+a+(ok?'/'+apex(dom):''):'https://dash.cloudflare.com/')])}
+ const h=https(s.hostUrl)||(s.host==='SiteGround'?'https://my.siteground.com/':'');
+ if(h)L.push([s.host==='SiteGround'?'SiteGround':'Hosting',h]);
+ if(https(s.repo))L.push(['Repo',s.repo]);
+ return L}
+const ren=(l,d)=>{const n=days(d);if(n===null)return '';const c=n<0?'bad':n<=30?'warn':'';return `<span class="ren ${c}">${l} <b>${n<0?'expired '+(-n)+'d ago':n===0?'today':'in '+n+'d'}</b></span>`};
+function card(s){const dom=cleanDom(s.domain),hc={Cloudflare:'cf',SiteGround:'sg'}[s.host]||'',st=['Live','Building','Paused'].includes(s.status)?s.status:'Live',cn=cName(s.clientId),r=ren('Domain',s.domainRenew)+ren('Hosting',s.hostRenew);
+ return `<article class="card"><div class="ch"><div><h3>${esc(s.name||dom||'Untitled site')}</h3>${okDom(dom)?`<a class="dom" href="https://${esc(dom)}" target="_blank" rel="noopener">${esc(dom)}</a>`:'<span class="dom">No domain yet</span>'}</div><span class="chip ${hc}">${esc(s.host||'Other')}</span></div>
+ <p class="meta"><span class="dot ${st}"></span>${esc(st)}${s.stack?' · '+esc(s.stack):''}${cn?' · '+esc(cn):''}</p>${s.notes?`<p class="nt">${esc(s.notes)}</p>`:''}
+ ${(()=>{const L=siteLinks(s);return L.length?`<div class="links">${L.map(([l,u])=>`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>`:''})()}
+ <div class="cf2"><div class="rens">${r||'<span class="ren">No renewal dates yet</span>'}</div><button class="ghost" data-act="edit-site" data-id="${esc(s.id)}">Edit</button></div></article>`}
+function renderSites(){const q=$('#q').value.trim().toLowerCase(),h=$('#hostF').value;
+ const list=S.sites.filter(s=>(!h||(s.host||'Other')===h)&&(!q||[s.name,s.domain,cName(s.clientId),s.stack,s.notes].join(' ').toLowerCase().includes(q))).sort(byName);
+ $('#cfHint').hidden=!!S.settings.cfAccount||!S.sites.some(s=>s.host==='Cloudflare'||s.cfDns);
+ $('#siteGrid').innerHTML=!loaded?'<div class="empty">Loading your sites…</div>':list.length?list.map(card).join(''):`<div class="empty">${S.sites.length?'No sites match that search.':'No sites yet. Add your first site to get its quick links.'}</div>`}
+function renderFigs(){const mi=S.invoices.filter(i=>i.period===THIS),out=S.invoices.filter(i=>i.status!=='paid'),od=out.filter(i=>invState(i)==='overdue');
+ const soon=S.sites.flatMap(s=>[s.domainRenew,s.hostRenew]).filter(d=>{const n=days(d);return n!==null&&n<=30}).length;
+ const fg=(v,l,a)=>`<div class="fg${a?' alert':''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+ $('#figs').innerHTML=fg(S.sites.length,`sites · ${S.sites.filter(s=>s.status==='Live'||!s.status).length} live`)+fg(soon,'renewals due in 30 days',soon>0)+fg(money(sum(mi.filter(i=>i.status==='paid'))),`collected in ${mLabel(THIS)} of ${money(sum(mi))}`)+fg(money(sum(out)),od.length?`outstanding · ${od.length} overdue`:'outstanding',od.length>0)}
+function invRow(i,showP){const s=invState(i);
+ return `<tr><td data-l="Client"><div><b>${esc(cName(i.clientId)||'Deleted client')}</b><small>${esc(i.item||'Invoice')}${showP?' · '+esc(mLabel(i.period)):''}</small></div></td><td class="num" data-l="Amount">${esc(money(i.amount))}</td><td class="nw" data-l="Due">${esc(fmtD(i.due))}</td><td data-l="Status"><div>${badge(i)}${s==='paid'?`<small>${esc(fmtD(i.paidOn))}${i.method?' · '+esc(i.method):''}${i.ref?' · '+esc(i.ref):''}</small>`:''}</div></td><td class="ac"><div class="acts">${s==='paid'?`<button class="ghost" data-act="unpay" data-id="${esc(i.id)}">Undo</button>`:`<button data-act="pay" data-id="${esc(i.id)}">Mark paid</button><button class="ghost" data-act="remind" data-id="${esc(i.id)}">Remind</button>`}<button class="ghost" data-act="edit-inv" data-id="${esc(i.id)}">Edit</button></div></td></tr>`}
+const tbl=rows=>`<div class="tw"><table class="stack"><thead><tr><th>Client</th><th class="num">Amount</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+function renderBilling(){$('#month').value=month;
+ const ps=[0,1,2,3,4,5].map(k=>addM(month,k-5)),data=ps.map(p=>{const v=S.invoices.filter(i=>i.period===p);return{p,b:sum(v),c:sum(v.filter(i=>i.status==='paid'))}}),max=Math.max(1,...data.map(d=>d.b));
+ $('#chart').innerHTML=data.map(d=>`<div class="col${d.p===month?' on':''}"><span class="cv">${d.b?esc(short(d.c)):''}</span><div class="trk" style="height:${Math.round(d.b/max*150)}px"><div class="fil" style="height:${d.b?Math.round(d.c/d.b*100):0}%"></div></div><span class="cl">${esc(mLabel(d.p).replace(/ \d{4}$/,''))}</span></div>`).join('');
+ const rows=S.invoices.filter(i=>i.period===month).sort((a,b)=>cName(a.clientId).localeCompare(cName(b.clientId)));
+ const c=sum(rows.filter(i=>i.status==='paid')),b=sum(rows),open=rows.filter(i=>i.status!=='paid').length;
+ $('#billHead').textContent=b?`${money(c)} of ${money(b)} collected`:`Nothing billed for ${mLabel(month,1)}`;
+ $('#billSub').textContent=b?`${mLabel(month,1)} · ${open?open+' invoice'+(open>1?'s':'')+' still open':'all paid'}`:'Create this month’s invoices from your clients’ monthly fees.';
+ $('#invTable').innerHTML=rows.length?tbl(rows.map(i=>invRow(i)).join('')):`<div class="empty">No invoices for ${esc(mLabel(month,1))} yet.</div>`;
+ const older=S.invoices.filter(i=>isP(i.period)&&i.period<month&&i.status!=='paid').sort((a,b)=>a.period.localeCompare(b.period));
+ $('#older').innerHTML=older.length?`<h4>Unpaid from earlier months · ${esc(money(sum(older)))}</h4>`+tbl(older.map(i=>invRow(i,1)).join('')):'';
+ $('#sampleNote').hidden=!S.invoices.some(i=>i.sample)}
+function renderClients(){const el=$('#clTable');
+ if(!S.clients.length){el.innerHTML='<div class="empty">No clients yet. Add one to start monthly billing.</div>';return}
+ el.innerHTML=`<div class="tw"><table class="stack"><thead><tr><th>Client</th><th class="num">Monthly fee</th><th class="num">Sites</th><th class="num">Paid to date</th><th class="num">Outstanding</th><th></th></tr></thead><tbody>${[...S.clients].sort(byName).map(c=>{const v=S.invoices.filter(i=>i.clientId===c.id),out=sum(v.filter(i=>i.status!=='paid'));
+  return `<tr><td data-l="Client"><div><b>${esc(c.name)}</b><small>${esc([c.contact,c.phone].filter(Boolean).join(' · '))}${c.active?'':' · not billed monthly'}</small></div></td><td class="num" data-l="Monthly fee">${c.plan?esc(money(c.plan)):'–'}</td><td class="num" data-l="Sites">${S.sites.filter(s=>s.clientId===c.id).length}</td><td class="num" data-l="Paid to date">${esc(money(sum(v.filter(i=>i.status==='paid'))))}</td><td class="num" data-l="Outstanding">${out?`<b style="color:var(--red)">${esc(money(out))}</b>`:esc(money(0))}</td><td class="ac"><div class="acts"><button class="ghost" data-act="hist" data-id="${esc(c.id)}">History</button><button class="ghost" data-act="edit-client" data-id="${esc(c.id)}">Edit</button></div></td></tr>`}).join('')}</tbody></table></div>`}
+function render(){renderFigs();renderSites();renderBilling();renderClients()}
+
+const col=k=>db.collection(k);
+function editSite(s){const id=s&&s.id;openForm(s?'Edit site':'Add site',F.site,s||{host:'Cloudflare',status:'Live'},async o=>{need();o.domain=cleanDom(o.domain);for(const k of['admin','cf','hostUrl','repo'])o[k]=normUrl(o[k]);o.updated=TODAY;await(id?col('sites').doc(id):col('sites').doc()).set(o);toast('Site saved')},id&&(async()=>{need();await col('sites').doc(id).delete();toast('Site deleted')}))}
+function editClient(c){const id=c&&c.id;openForm(c?'Edit client':'Add client',F.client,c||{active:true,billingDay:1},async o=>{need();o.billingDay=Math.min(28,Math.max(1,parseInt(o.billingDay)||1));o.phone=String(o.phone||'').replace(/[^\d+]/g,'');await(id?col('clients').doc(id):col('clients').doc()).set(o);toast('Client saved')},id&&(async()=>{need();await col('clients').doc(id).delete();toast('Client deleted. Their invoices are kept.')}))}
+function editInv(i){if(!S.clients.length&&!i){toast('Add a client first');return}const id=i&&i.id;
+ openForm(i?'Edit invoice':'One-off invoice',F.inv,i||{period:month,item:'',due:TODAY},async o=>{need();if(id)await col('invoices').doc(id).update(o);else await col('invoices').doc().set({...o,status:'unpaid',created:TODAY});toast('Invoice saved')},id&&(async()=>{need();await col('invoices').doc(id).delete();toast('Invoice deleted')}))}
+function payInv(i){openForm('Record payment · '+(cName(i.clientId)||'invoice'),F.pay,{amount:i.amount,paidOn:TODAY,method:'DuitNow'},async o=>{need();await col('invoices').doc(i.id).update({...o,status:'paid'});toast('Payment recorded')})}
+async function generate(){need();let n=0;
+ for(const c of S.clients.filter(c=>c.active&&Number(c.plan)>0)){const id=c.id+'_'+month;if(S.invoices.some(i=>i.id===id))continue;
+  await col('invoices').doc(id).set({clientId:c.id,period:month,item:'Monthly maintenance',amount:Number(c.plan),due:month+'-'+pad(Math.min(28,Math.max(1,parseInt(c.billingDay)||1))),status:'unpaid',created:TODAY});n++}
+ toast(n?`Created ${n} invoice${n>1?'s':''} for ${mLabel(month,1)}`:S.clients.some(c=>c.active&&Number(c.plan)>0)?'Every monthly client already has an invoice for '+mLabel(month,1):'Set a monthly fee on a client first')}
+function remind(i){const c=client(i.clientId)||{};const txt=`Hi ${c.contact||c.name||'there'}, a friendly reminder that the ${mLabel(i.period,1)} ${(i.item||'website maintenance').toLowerCase()} fee of ${money(i.amount)} ${invState(i)==='overdue'?'was due on':'is due on'} ${fmtD(i.due)}. Thank you!`;const ph=String(c.phone||'').replace(/\D/g,'');
+ openInfo('Payment reminder',`<textarea id="cpTxt" rows="5">${esc(txt)}</textarea><div class="row" style="margin-top:10px"><button type="button" data-act="copy">Copy message</button>${ph?`<a class="btn ghost" href="${esc('https://wa.me/'+ph+'?text='+encodeURIComponent(txt))}" target="_blank" rel="noopener">Open in WhatsApp</a>`:'<span class="meta" style="align-self:center">Add a WhatsApp number to the client to send it directly.</span>'}</div>`)}
+function hist(c){const v=S.invoices.filter(i=>i.clientId===c.id).sort((a,b)=>String(b.period).localeCompare(String(a.period)));
+ openInfo(c.name+' · payment history',v.length?`<div class="tw"><table><thead><tr><th>Month</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>${v.map(i=>`<tr><td class="nw">${esc(mLabel(i.period))}<small>${esc(i.item||'')}</small></td><td class="num">${esc(money(i.amount))}</td><td>${badge(i)}${i.status==='paid'?`<small>${esc(fmtD(i.paidOn))}${i.method?' · '+esc(i.method):''}</small>`:''}</td></tr>`).join('')}</tbody></table></div><p class="meta" style="margin-top:12px">Paid to date ${esc(money(sum(v.filter(i=>i.status==='paid'))))}</p>`:'<p class="meta">No invoices yet.</p>')}
+function csv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const rows=[...S.invoices].sort((a,b)=>String(a.period).localeCompare(String(b.period))).map(i=>[cName(i.clientId),i.period,i.item,i.amount,i.due,invState(i),i.paidOn,i.method,i.ref].map(q).join(','));
+ openInfo('Invoices as CSV',`<textarea id="cpTxt" rows="9">${esc(['Client,Month,Description,Amount,Due,Status,Paid on,Method,Reference',...rows].join('\n'))}</textarea><div class="row" style="margin-top:10px"><button type="button" data-act="copy">Copy CSV</button><span class="meta" style="align-self:center">Paste into Excel or Google Sheets.</span></div>`)}
+async function copy(){const ta=$('#cpTxt');try{await navigator.clipboard.writeText(ta.value);toast('Copied')}catch(e){ta.focus();ta.select();toast('Selected. Press Ctrl+C or ⌘C to copy.')}}
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,inv=()=>S.invoices.find(x=>x.id===id);
+ try{switch(a){
+  case 'add-site':editSite();break;
+  case 'edit-site':editSite(S.sites.find(x=>x.id===id));break;
+  case 'add-client':editClient();break;
+  case 'edit-client':editClient(client(id));break;
+  case 'add-inv':editInv();break;
+  case 'edit-inv':editInv(inv());break;
+  case 'pay':payInv(inv());break;
+  case 'unpay':need();b.disabled=true;await col('invoices').doc(id).update({status:'unpaid',paidOn:'',method:'',ref:''});toast('Marked unpaid');break;
+  case 'remind':remind(inv());break;
+  case 'hist':hist(client(id));break;
+  case 'gen':b.disabled=true;await generate();b.disabled=false;break;
+  case 'csv':csv();break;
+  case 'copy':await copy();break;
+  case 'settings':openForm('Settings',F.settings,S.settings,async o=>{need();await db.doc('settings/main').set(o);toast('Settings saved')});break;
+  case 'close':dlg.close();break;
+  case 'signout':await sb.auth.signOut();break;
+  case 'backup':backup();break;
+  case 'export':exportJson();break;
+  case 'del':if(!onDel)break;if(!delArm){delArm=true;b.textContent='Click again to delete';break}b.disabled=true;await onDel();b.disabled=false;dlg.close();break;
+ }}catch(err){b.disabled=false;toast(errMsg(err))}});
+$('#q').addEventListener('input',renderSites);
+$('#hostF').addEventListener('change',renderSites);
+$('#month').addEventListener('change',e=>{if(isP(e.target.value)){month=e.target.value;renderBilling()}});
+const views=['sites','billing','clients'];
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'sites';for(const x of views){$('#v-'+x).hidden=x!==v;$('#t-'+x).setAttribute('aria-current',x===v?'page':'false')}}
+addEventListener('hashchange',route);
+route();render();
+
+const CFG=window.SITE_DESK_CONFIG||{};
+let sb=null,uid=null;
+const COLS=['sites','clients','invoices','settings'];
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+async function loadAll(){const{data,error}=await sb.from('docs').select('collection,id,data');if(error)throw error;
+ const N={sites:[],clients:[],invoices:[],settings:{}};
+ for(const r of data){if(r.collection==='settings'){if(r.id==='main')N.settings={...r.data}}else if(N[r.collection])N[r.collection].push({...r.data,id:r.id})}
+ Object.assign(S,N);loaded=true;render()}
+const store={
+ async set(c,id,d){const{id:_omit,...data}=d;const{error}=await sb.from('docs').upsert({user_id:uid,collection:c,id,data,updated_at:new Date().toISOString()},{onConflict:'user_id,collection,id'});if(error)throw error;await loadAll()},
+ async update(c,id,p){const cur=c==='settings'?S.settings:(S[c]||[]).find(x=>x.id===id);if(!cur)throw{message:'That item no longer exists.'};return store.set(c,id,{...cur,...p})},
+ async del(c,id){const{error}=await sb.from('docs').delete().eq('collection',c).eq('id',id);if(error)throw error;await loadAll()}};
+const ref=(c,id)=>({set:d=>store.set(c,id,d),update:d=>store.update(c,id,d),delete:()=>store.del(c,id)});
+const shim={collection:c=>({doc:id=>ref(c,id||newId())}),doc:p=>{const[c,id]=p.split('/');return ref(c,id)}};
+function backup(){openInfo('Backup',`<p class="meta">Download everything as a JSON file, or restore from one. Importing adds or overwrites items with the same id; nothing is deleted.</p><div class="row" style="margin-top:12px"><button type="button" data-act="export">Download backup</button><label class="btn ghost" for="impFile">Import backup…</label><input type="file" id="impFile" accept=".json,application/json" hidden></div>`);
+ $('#impFile').addEventListener('change',importJson)}
+function exportJson(){const records=[...S.sites.map(x=>['sites',x]),...S.clients.map(x=>['clients',x]),...S.invoices.map(x=>['invoices',x]),['settings',{...S.settings,id:'main'}]].map(([collection,x])=>{const{id,...data}=x;return{collection,id,data}});
+ const blob=new Blob([JSON.stringify({app:'site-desk',version:1,exported:TODAY,records},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='site-desk-backup-'+TODAY+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+async function importJson(e){const f=e.target.files&&e.target.files[0];if(!f)return;
+ try{need();const j=JSON.parse(await f.text());const recs=(j.records||[]).filter(r=>r&&COLS.includes(r.collection)&&r.id&&r.data&&typeof r.data==='object');
+  if(!recs.length)throw{message:'No Site Desk records found in that file.'};
+  const{error}=await sb.from('docs').upsert(recs.map(r=>({user_id:uid,collection:r.collection,id:String(r.id).slice(0,120),data:r.data,updated_at:new Date().toISOString()})),{onConflict:'user_id,collection,id'});if(error)throw error;
+  await loadAll();dlg.close();toast(`Imported ${recs.length} items`)}catch(err){toast(errMsg(err))}}
+async function onAuth(session){uid=session&&session.user?session.user.id:null;document.body.dataset.auth=uid?'in':'out';
+ if(!uid){db=null;Object.assign(S,{sites:[],clients:[],invoices:[],settings:{}});loaded=false;note('');render();return}
+ db=shim;try{await loadAll();note('')}catch(err){note('Could not load your data: '+errMsg(err))}}
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;const b=$('#loginBtn');b.disabled=true;$('#loginErr').textContent='';
+ const{error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});b.disabled=false;if(error)$('#loginErr').textContent=error.message;else $('#pw').value=''});
+if(!CFG.url||!CFG.anonKey||!window.supabase){document.body.dataset.auth='setup';note(window.supabase?'Add your Supabase project URL and anon key to config.js. The README explains where to find them.':'The Supabase library didn’t load. Check your internet connection and reload.')}
+else{sb=window.supabase.createClient(CFG.url,CFG.anonKey);
+ sb.auth.onAuthStateChange((ev,s)=>{if(ev==='INITIAL_SESSION'||ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onAuth(s),0)})}
+}
+</script>
+</body>
+</html>

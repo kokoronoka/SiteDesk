@@ -1,0 +1,310 @@
+{
+  "app": "site-desk",
+  "version": 1,
+  "exported": "2026-12-02",
+  "records": [
+    {
+      "collection": "sites",
+      "id": "zellv-main",
+      "data": {
+        "name": "ZÉLL-V main site",
+        "domain": "my.zell-v.com",
+        "clientId": "",
+        "host": "Other",
+        "status": "Live",
+        "stack": "WordPress",
+        "cfDns": false,
+        "domainRenew": "",
+        "hostRenew": "",
+        "admin": "",
+        "cf": "",
+        "hostUrl": "",
+        "repo": "",
+        "notes": ""
+      }
+    },
+    {
+      "collection": "sites",
+      "id": "zellv-nmn",
+      "data": {
+        "name": "ZÉLL-V NMN landing",
+        "domain": "zellvnmn.com",
+        "clientId": "",
+        "host": "Other",
+        "status": "Live",
+        "stack": "",
+        "cfDns": false,
+        "domainRenew": "",
+        "hostRenew": "",
+        "admin": "",
+        "cf": "",
+        "hostUrl": "",
+        "repo": "",
+        "notes": ""
+      }
+    },
+    {
+      "collection": "sites",
+      "id": "retreat-my",
+      "data": {
+        "name": "Wellness Retreat (MY)",
+        "domain": "zellvwellnessretreat.com.my",
+        "clientId": "",
+        "host": "Other",
+        "status": "Live",
+        "stack": "",
+        "cfDns": false,
+        "domainRenew": "",
+        "hostRenew": "",
+        "admin": "",
+        "cf": "",
+        "hostUrl": "",
+        "repo": "",
+        "notes": ""
+      }
+    },
+    {
+      "collection": "sites",
+      "id": "retreat-sg",
+      "data": {
+        "name": "Wellness Retreat (SG)",
+        "domain": "zellvwellnessretreat.com.sg",
+        "clientId": "",
+        "host": "Other",
+        "status": "Live",
+        "stack": "",
+        "cfDns": false,
+        "domainRenew": "",
+        "hostRenew": "",
+        "admin": "",
+        "cf": "",
+        "hostUrl": "",
+        "repo": "",
+        "notes": ""
+      }
+    },
+    {
+      "collection": "sites",
+      "id": "themegood",
+      "data": {
+        "name": "ThemeGood",
+        "domain": "themegood.com.my",
+        "clientId": "themegood",
+        "host": "Other",
+        "status": "Building",
+        "stack": "",
+        "cfDns": false,
+        "domainRenew": "",
+        "hostRenew": "",
+        "admin": "",
+        "cf": "",
+        "hostUrl": "",
+        "repo": "",
+        "notes": "Rebuild in progress, adding installment payment option."
+      }
+    },
+    {
+      "collection": "sites",
+      "id": "nadplus",
+      "data": {
+        "name": "NAD+ (v-wellness)",
+        "domain": "nadplus.v-wellness.com",
+        "clientId": "",
+        "host": "SiteGround",
+        "status": "Live",
+        "stack": "",
+        "cfDns": false,
+        "domainRenew": "",
+        "hostRenew": "",
+        "admin": "",
+        "cf": "",
+        "hostUrl": "",
+        "repo": "",
+        "notes": ""
+      }
+    },
+    {
+      "collection": "sites",
+      "id": "iaoss-webinar",
+      "data": {
+        "name": "IAOSS webinar",
+        "domain": "webinar.iaoss.org",
+        "clientId": "iaoss",
+        "host": "SiteGround",
+        "status": "Live",
+        "stack": "",
+        "cfDns": false,
+        "domainRenew": "",
+        "hostRenew": "",
+        "admin": "",
+        "cf": "",
+        "hostUrl": "",
+        "repo": "",
+        "notes": ""
+      }
+    },
+    {
+      "collection": "sites",
+      "id": "luckydraw",
+      "data": {
+        "name": "Lucky draw system",
+        "domain": "luckydraw.zellv.com",
+        "clientId": "",
+        "host": "Other",
+        "status": "Building",
+        "stack": "",
+        "cfDns": false,
+        "domainRenew": "",
+        "hostRenew": "",
+        "admin": "",
+        "cf": "",
+        "hostUrl": "",
+        "repo": "",
+        "notes": ""
+      }
+    },
+    {
+      "collection": "sites",
+      "id": "speederchat",
+      "data": {
+        "name": "SpeederChat landing",
+        "domain": "",
+        "clientId": "",
+        "host": "Cloudflare",
+        "status": "Live",
+        "stack": "Cloudflare Workers",
+        "cfDns": true,
+        "domainRenew": "",
+        "hostRenew": "",
+        "admin": "",
+        "cf": "",
+        "hostUrl": "",
+        "repo": "",
+        "notes": "Add the live domain."
+      }
+    },
+    {
+      "collection": "clients",
+      "id": "themegood",
+      "data": {
+        "name": "ThemeGood",
+        "contact": "",
+        "phone": "",
+        "email": "",
+        "plan": 180,
+        "billingDay": 5,
+        "active": true,
+        "notes": "Sample fee. Edit to your real amount."
+      }
+    },
+    {
+      "collection": "clients",
+      "id": "iaoss",
+      "data": {
+        "name": "IAOSS",
+        "contact": "",
+        "phone": "",
+        "email": "",
+        "plan": 120,
+        "billingDay": 10,
+        "active": true,
+        "notes": "Sample fee. Edit to your real amount."
+      }
+    },
+    {
+      "collection": "invoices",
+      "id": "themegood_2026-10",
+      "data": {
+        "clientId": "themegood",
+        "period": "2026-10",
+        "item": "Monthly maintenance",
+        "amount": 180,
+        "due": "2026-10-05",
+        "status": "paid",
+        "sample": true,
+        "paidOn": "2026-10-04",
+        "method": "DuitNow",
+        "ref": ""
+      }
+    },
+    {
+      "collection": "invoices",
+      "id": "themegood_2026-11",
+      "data": {
+        "clientId": "themegood",
+        "period": "2026-11",
+        "item": "Monthly maintenance",
+        "amount": 180,
+        "due": "2026-11-05",
+        "status": "paid",
+        "sample": true,
+        "paidOn": "2026-11-06",
+        "method": "Bank transfer",
+        "ref": ""
+      }
+    },
+    {
+      "collection": "invoices",
+      "id": "themegood_2026-12",
+      "data": {
+        "clientId": "themegood",
+        "period": "2026-12",
+        "item": "Monthly maintenance",
+        "amount": 180,
+        "due": "2026-12-05",
+        "status": "unpaid",
+        "sample": true
+      }
+    },
+    {
+      "collection": "invoices",
+      "id": "iaoss_2026-10",
+      "data": {
+        "clientId": "iaoss",
+        "period": "2026-10",
+        "item": "Monthly maintenance",
+        "amount": 120,
+        "due": "2026-10-10",
+        "status": "paid",
+        "sample": true,
+        "paidOn": "2026-10-09",
+        "method": "DuitNow",
+        "ref": ""
+      }
+    },
+    {
+      "collection": "invoices",
+      "id": "iaoss_2026-11",
+      "data": {
+        "clientId": "iaoss",
+        "period": "2026-11",
+        "item": "Monthly maintenance",
+        "amount": 120,
+        "due": "2026-11-10",
+        "status": "unpaid",
+        "sample": true
+      }
+    },
+    {
+      "collection": "invoices",
+      "id": "iaoss_2026-12",
+      "data": {
+        "clientId": "iaoss",
+        "period": "2026-12",
+        "item": "Monthly maintenance",
+        "amount": 120,
+        "due": "2026-12-10",
+        "status": "unpaid",
+        "sample": true
+      }
+    },
+    {
+      "collection": "settings",
+      "id": "main",
+      "data": {
+        "currency": "RM",
+        "cfAccount": ""
+      }
+    }
+  ]
+}

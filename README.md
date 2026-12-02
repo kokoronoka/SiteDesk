@@ -1,0 +1,52 @@
+# Site Desk
+
+Private dashboard for every website I build: quick links (Cloudflare, SiteGround, WP admin, repo), renewal reminders, monthly client invoices and payment records.
+
+Static HTML + Supabase (database + login). Hosted on GitHub Pages.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | The whole app |
+| `config.js` | Your Supabase URL and anon key |
+| `schema.sql` | Database table + security rules |
+| `site-desk-backup.json` | Starter data (my sites + sample billing) to import |
+
+## Setup (about 10 minutes)
+
+### 1. Supabase
+1. Create a project at supabase.com (free tier is fine; pick the Singapore region).
+2. **SQL Editor → New query**, paste `schema.sql`, click **Run**.
+3. **Authentication → Users → Add user → Create new user**: your email + a strong password. Tick "Auto confirm user".
+4. **Turn off public sign-ups**: Authentication → Sign In / Providers → switch off **Allow new users to sign up**. This stops anyone else from creating an account.
+5. **Project Settings → API**: copy the **Project URL** and the **anon public** key into `config.js`.
+
+### 2. Run it locally (VS Code)
+Install the **Live Server** extension, right-click `index.html` → **Open with Live Server**, and sign in.
+Then **Backup → Import backup…** and choose `site-desk-backup.json` to load your sites.
+
+### 3. Host on GitHub Pages
+```bash
+git init
+git add .
+git commit -m "Site Desk"
+git branch -M main
+git remote add origin https://github.com/<your-username>/site-desk.git
+git push -u origin main
+```
+On GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / root → Save**. The site appears at `https://<your-username>.github.io/site-desk/` after a minute.
+
+In Supabase, add that URL under **Authentication → URL Configuration → Site URL**.
+
+## Security notes
+- The anon key in `config.js` is meant to be public. Your data is protected by Row Level Security plus your login, so the repo can be public.
+- Never commit the `service_role` key.
+- A free GitHub account needs a public repo for Pages. If you'd rather keep the code private, host the same files on Cloudflare Pages instead.
+- Free Supabase projects pause after a week with no activity. Open the dashboard now and then, or restore it from the Supabase dashboard.
+- Use **Backup → Download backup** now and then to keep a copy of your records.
+
+## Using it
+- **Sites**: add each site with its hosting, status and renewal dates. Put your Cloudflare account ID in Settings (the 32-character code in your dashboard URL) and the Cloudflare button opens each domain's zone directly.
+- **Billing**: give clients a monthly fee, then press **Create this month's invoices** each month. Use **Mark paid** to record the date, method and reference, and **Remind** to send a WhatsApp reminder.
+- **Clients**: shows total paid and outstanding for each client, with full payment history.
