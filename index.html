@@ -208,7 +208,7 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const TODAY=ymd(new Date()),THIS=TODAY.slice(0,7);
 const S={sites:[],clients:[],invoices:[],income:[],settings:{}};
 let incYear=TODAY.slice(0,4),incMonth='';
-let db=null,month=THIS,loaded=false,onSave=null,onDel=null,delArm=false,curFields=[];
+let db=null,month=THIS,loaded=false,loadErr=false,onSave=null,onDel=null,delArm=false,curFields=[];
 const cur=()=>(S.settings.currency||'RM').slice(0,6);
 const money=n=>cur()+' '+(Number(n)||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
 const short=n=>n>=1000?cur()+' '+(n/1000).toFixed(n>=10000?0:1)+'k':cur()+' '+Math.round(n);
@@ -237,8 +237,9 @@ const received=()=>[
 const invState=i=>i.status==='paid'?'paid':(isD(i.due)&&i.due<TODAY?'overdue':'due');
 const badge=i=>{const s=invState(i);return `<span class="st ${s}">${{paid:'Paid',due:'Due',overdue:'Overdue'}[s]}</span>`};
 const need=()=>{if(!db)throw{message:'Storage is not connected in this view.'}};
-const errMsg=e=>(e&&e.message)||'Something went wrong. Try again.';
-let tt;const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)};
+const errMsg=e=>/permission denied for table/i.test((e&&e.message)||'')?'Supabase is blocking access to the docs table. In the Supabase SQL Editor, run: grant select, insert, update, delete on public.docs to authenticated;':(e&&e.message)||'Something went wrong. Try again.';
+let tt;// An open dialog covers the page, so the toast has to sit inside it to be seen.
+const toast=t=>{const el=$('#toast');($('#dlg').open?$('#dlg'):document.body).append(el);el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),t.length>80?9000:2600)};
 const note=t=>{const el=$('#note');el.textContent=t;el.hidden=!t};
 
 const F={
@@ -258,7 +259,7 @@ function field(f,v){const id='f_'+f.k,val=v[f.k];let inp;
  else inp=`<input id="${id}" type="${{num:'number',date:'date',month:'month'}[f.t]||'text'}"${f.t==='num'?' step="0.01" min="0" inputmode="decimal"':''} value="${esc(val)}" placeholder="${esc(f.ph||'')}">`;
  return `<label class="fld${f.t==='area'?' full':''}" for="${id}"><span>${esc(f.l)}${f.req?' *':''}</span>${inp}</label>`;
 }
-const dlg=$('#dlg');
+const dlg=$('#dlg');dlg.addEventListener('close',()=>document.body.append($('#toast')));
 function openForm(title,fields,vals,save,del){onSave=save;onDel=del||null;delArm=false;curFields=fields;
  $('#dlgBody').innerHTML=`<h2>${esc(title)}</h2><div class="grid2" style="margin-top:14px">${fields.map(f=>field(f,vals||{})).join('')}</div>`;
  $('#dlgDel').hidden=!del;$('#dlgDel').textContent='Delete';$('#dlgSave').hidden=false;$('#dlgCancel').textContent='Cancel';dlg.showModal()}
@@ -288,9 +289,9 @@ function renderSites(){const q=$('#q').value.trim().toLowerCase(),h=$('#hostF').
  const list=S.sites.filter(s=>(!h||(s.host||'Other')===h)&&(!q||[s.name,s.domain,cName(s.clientId),s.stack,s.notes].join(' ').toLowerCase().includes(q))).sort(byName);
  $('#cfHint').hidden=!!S.settings.cfAccount||!S.sites.some(s=>s.host==='Cloudflare'||s.cfDns);
  const group=(o,title,add,none)=>{const all=S.sites.filter(s=>ownerOf(s)===o),v=list.filter(s=>ownerOf(s)===o);
-  return `<section class="grp"><div class="gh"><h2>${title}</h2><span class="meta">${all.length}</span><button data-act="add-site" data-owner="${o}">${add}</button></div><div class="grid">${v.length?v.map(card).join(''):`<div class="empty">${all.length?'No sites match that search.':none}</div>`}</div></section>`};
+  return `<section class="grp"><div class="gh"><h2>${title}</h2><span class="meta">${all.length}</span><button data-act="add-site" data-owner="${o}">${add}</button></div><div class="grid">${v.length?v.map(card).join(''):`<div class="empty">${loadErr?'Your sites could not be loaded.':!loaded?'Loading your sites…':all.length?'No sites match that search.':none}</div>`}</div></section>`};
  const own=$('#ownF').value;
- $('#siteGrid').innerHTML=!loaded?'<div class="empty">Loading your sites…</div>':(own==='Customer'?'':group('My own','My own sites','Add my site','No sites of your own yet.'))+(own==='My own'?'':group('Customer','Customer sites','Add customer site','No customer sites yet.'))}
+ $('#siteGrid').innerHTML=(own==='Customer'?'':group('My own','My own sites','Add my site','No sites of your own yet.'))+(own==='My own'?'':group('Customer','Customer sites','Add customer site','No customer sites yet.'))}
 function renderFigs(){const mi=S.invoices.filter(i=>i.period===THIS),out=S.invoices.filter(i=>i.status!=='paid'),od=out.filter(i=>invState(i)==='overdue');
  const soon=S.sites.flatMap(s=>[s.domainRenew,s.hostRenew]).filter(d=>{const n=days(d);return n!==null&&n<=30}).length;
  const rec=received(),yr=THIS.slice(0,4),inP=p=>sum(rec.filter(x=>x.date.startsWith(p))),own=S.sites.filter(s=>ownerOf(s)==='My own').length;
@@ -403,7 +404,7 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 async function loadAll(){const{data,error}=await sb.from('docs').select('collection,id,data');if(error)throw error;
  const N={sites:[],clients:[],invoices:[],income:[],settings:{}};
  for(const r of data){if(r.collection==='settings'){if(r.id==='main')N.settings={...r.data}}else if(r.collection==='invoices'&&r.data.kind==='income')N.income.push({...r.data,id:r.id});else if(N[r.collection])N[r.collection].push({...r.data,id:r.id})}
- Object.assign(S,N);loaded=true;render()}
+ Object.assign(S,N);loaded=true;loadErr=false;note('');render()}
 const store={
  async set(c,id,d){const{id:_omit,...data}=d;const{error}=await sb.from('docs').upsert({user_id:uid,collection:c,id,data,updated_at:new Date().toISOString()},{onConflict:'user_id,collection,id'});if(error)throw error;await loadAll()},
  async update(c,id,p){const cur=c==='settings'?S.settings:(S[c]||[]).find(x=>x.id===id);if(!cur)throw{message:'That item no longer exists.'};return store.set(c,id,{...cur,...p})},
@@ -422,7 +423,7 @@ async function importJson(e){const f=e.target.files&&e.target.files[0];if(!f)ret
   await loadAll();dlg.close();toast(`Imported ${recs.length} items`)}catch(err){toast(errMsg(err))}}
 async function onAuth(session){uid=session&&session.user?session.user.id:null;document.body.dataset.auth=uid?'in':'out';
  if(!uid){db=null;Object.assign(S,{sites:[],clients:[],invoices:[],income:[],settings:{}});loaded=false;note('');render();return}
- db=shim;try{await loadAll();note('')}catch(err){note('Could not load your data: '+errMsg(err))}}
+ db=shim;try{await loadAll();note('')}catch(err){loadErr=!loaded;note('Could not load your data. '+errMsg(err));render()}}
 $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;const b=$('#loginBtn');b.disabled=true;$('#loginErr').textContent='';
  const{error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});b.disabled=false;if(error)$('#loginErr').textContent=error.message;else $('#pw').value=''});
 if(!CFG.url||!CFG.anonKey||!window.supabase){document.body.dataset.auth='setup';note(window.supabase?'Add your Supabase project URL and anon key to config.js. The README explains where to find them.':'The Supabase library didn’t load. Check your internet connection and reload.')}

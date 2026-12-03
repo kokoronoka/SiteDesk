@@ -17,7 +17,7 @@ Static HTML + Supabase (database + login). Hosted on GitHub Pages.
 
 ### 1. Supabase
 1. Create a project at supabase.com (free tier is fine; pick the Singapore region).
-2. **SQL Editor → New query**, paste `schema.sql`, click **Run**.
+2. **SQL Editor → New query**, paste `schema.sql`, click **Run**. If the app later says "permission denied for table docs", run only this line: `grant select, insert, update, delete on public.docs to authenticated;`
 3. **Authentication → Users → Add user → Create new user**: your email + a strong password. Tick "Auto confirm user".
 4. **Turn off public sign-ups**: Authentication → Sign In / Providers → switch off **Allow new users to sign up**. This stops anyone else from creating an account.
 5. **Project Settings → API**: copy the **Project URL** and the **anon public** key into `config.js`.

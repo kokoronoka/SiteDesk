@@ -11,6 +11,10 @@ create table if not exists public.docs (
 
 alter table public.docs enable row level security;
 
+-- Newer Supabase projects give the API no table access by default, so grant it here.
+-- Only signed-in users get access, and the policies below limit them to their own rows.
+grant select, insert, update, delete on public.docs to authenticated;
+
 -- Every signed-in user can only see and change their own rows.
 create policy "docs: read own"   on public.docs for select to authenticated
   using (user_id = (select auth.uid()));
