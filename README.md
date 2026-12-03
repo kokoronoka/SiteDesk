@@ -47,6 +47,7 @@ In Supabase, add that URL under **Authentication → URL Configuration → Site 
 - Use **Backup → Download backup** now and then to keep a copy of your records.
 
 ## Using it
-- **Sites**: add each site with its hosting, status and renewal dates. Put your Cloudflare account ID in Settings (the 32-character code in your dashboard URL) and the Cloudflare button opens each domain's zone directly.
+- **Sites**: sites are grouped into **My own sites** and **Customer sites**. Use the Add button in each group, or change **Site type** when editing. A site with no type saved counts as a customer site if it has a client, otherwise as your own. Add each site with its hosting, status and renewal dates. Put your Cloudflare account ID in Settings (the 32-character code in your dashboard URL) and the Cloudflare button opens each domain's zone directly.
+- **Income**: money received per month and year. Paid invoices are counted as customer income on the day they were paid. Use **Add income** for what your own sites earn (sales, ads, affiliate and so on). Don't add customer payments there, or they count twice.
 - **Billing**: give clients a monthly fee, then press **Create this month's invoices** each month. Use **Mark paid** to record the date, method and reference, and **Remind** to send a WhatsApp reminder.
 - **Clients**: shows total paid and outstanding for each client, with full payment history.

@@ -16,6 +16,7 @@
 :root{color-scheme:dark;--bg:#07090e;--pn:#0f141d;--ln:#1e2736;--ink:#fff;--mut:#a9b6cc;--dusk:#3f5f9e;--rose:#4f8dff;--onrose:#020814;--red:#ff6b6b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -23,7 +24,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-s
 .hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
 h1{font:300 clamp(34px,5vw,48px)/1.05 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin:0}
 h2{font:500 24px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.01em;margin:0}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:14px;overflow:hidden;margin:22px 0 10px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:14px;overflow:hidden;margin:22px 0 10px}
 .fg{background:var(--pn);padding:14px 18px}
 .fg b{display:block;font:300 clamp(28px,4vw,38px)/1.15 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .fg span{display:block;color:var(--mut);font-size:14px}
@@ -68,6 +69,24 @@ a.dom:hover{color:var(--ink);text-decoration:underline}
 .ren{white-space:nowrap}
 .ren.warn b{color:var(--rose)}
 .ren.bad b{color:var(--red)}
+.grp+.grp{margin-top:34px}
+.gh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.gh .meta{flex:1}
+.ic{height:210px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-bottom:1px solid var(--ln)}
+.ic button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;height:100%;min-height:0;padding:0;border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--mut)}
+.ic button:hover,.ic button:focus-visible,.ic button[aria-pressed=true]{background:var(--pn);filter:none}
+.ic button:active{transform:none}
+.ic .cv{margin-bottom:2px}
+.ic i{display:block;width:min(24px,64%);flex:none}
+.ic i.own,.key i.own{background:var(--dusk)}
+.ic i.cus{background:var(--rose)}
+.ic i:first-of-type{border-radius:4px 4px 0 0}
+.icl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));text-align:center;font-size:13px;color:var(--mut);margin-top:6px}
+.icl .on{color:var(--ink);font-weight:600}
+.tip{position:fixed;z-index:8;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mut);pointer-events:none;white-space:nowrap}
+.tip b{color:var(--ink);font-weight:600;margin-right:6px}
+.tip i{display:inline-block;width:12px;height:3px;margin-right:7px;vertical-align:3px;background:var(--rose)}
+.tip i.own{background:var(--dusk)}
 .empty{grid-column:1/-1;padding:36px 20px;text-align:center;color:var(--mut);border:1px dashed var(--ln);border-radius:14px}
 .billtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 32px;align-items:end;margin-bottom:26px}
 .billtop p{margin:6px 0 0;color:var(--mut);font-size:15px}
@@ -108,14 +127,14 @@ dialog::backdrop{background:rgba(2,5,12,.75)}
 .dacts,.row{display:flex;gap:10px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100vw - 32px);z-index:9}
 .toast.on{opacity:1}
-body:not([data-auth=in]) #figs,body:not([data-auth=in]) .tabs,body:not([data-auth=in]) .hbtns,body:not([data-auth=in]) #v-sites,body:not([data-auth=in]) #v-billing,body:not([data-auth=in]) #v-clients{display:none!important}
+body:not([data-auth=in]) #figs,body:not([data-auth=in]) .tabs,body:not([data-auth=in]) .hbtns,body:not([data-auth=in]) #v-sites,body:not([data-auth=in]) #v-income,body:not([data-auth=in]) #v-billing,body:not([data-auth=in]) #v-clients{display:none!important}
 #login{display:none}
 body[data-auth=out] #login{display:block}
 .lg{max-width:420px;display:flex;flex-direction:column;gap:14px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:24px}
 .err{color:var(--red);margin:0;font-size:14px;min-height:1.2em}
 .hbtns{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:760px){.billtop{grid-template-columns:1fr}}
-@media(max-width:640px){.grid2{grid-template-columns:1fr}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;text-align:left;flex:none}.stack td.ac::before{content:none}.stack td.ac{justify-content:flex-end}.chart{gap:4px}}
+@media(max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{padding:12px}.fg b{font-size:21px}.fg span{font-size:13px}.ic .cv{display:none}.icl{font-size:11px}.grid2{grid-template-columns:1fr}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;text-align:left;flex:none}.stack td.ac::before{content:none}.stack td.ac{justify-content:flex-end}.chart{gap:4px}}
 @media(prefers-reduced-motion:reduce){.fil,.toast{transition:none}}
 </style>
 </head>
@@ -123,7 +142,7 @@ body[data-auth=out] #login{display:block}
 <header class="band top"><div class="wrap">
   <div class="hrow"><h1>Site desk</h1><div class="hbtns"><button class="ghost" data-act="backup">Backup</button><button class="ghost" data-act="settings">Settings</button><button class="ghost" data-act="signout">Sign out</button></div></div>
   <div class="figs" id="figs"></div>
-  <nav class="tabs" aria-label="Views"><a href="#sites" id="t-sites">Sites</a><a href="#billing" id="t-billing">Billing</a><a href="#clients" id="t-clients">Clients</a></nav>
+  <nav class="tabs" aria-label="Views"><a href="#sites" id="t-sites">Sites</a><a href="#income" id="t-income">Income</a><a href="#billing" id="t-billing">Billing</a><a href="#clients" id="t-clients">Clients</a></nav>
 </div></header>
 <main class="band"><div class="wrap">
   <div id="note" class="note" hidden></div>
@@ -137,10 +156,19 @@ body[data-auth=out] #login{display:block}
     <div class="tool">
       <input type="search" id="q" placeholder="Search sites, domains, clients" aria-label="Search sites">
       <select id="hostF" aria-label="Filter by hosting"><option value="">All hosting</option><option>Cloudflare</option><option>SiteGround</option><option>Vercel</option><option>Other</option></select>
-      <button data-act="add-site">Add site</button>
+      <select id="ownF" aria-label="Filter by site type"><option value="">My own and customer</option><option value="My own">My own sites</option><option value="Customer">Customer sites</option></select>
     </div>
     <p class="hint" id="cfHint" hidden>Add your Cloudflare account ID in Settings and the Cloudflare buttons open each site's zone directly.</p>
-    <div class="grid" id="siteGrid"></div>
+    <div id="siteGrid"></div>
+  </section>
+  <section id="v-income" hidden>
+    <div class="tool"><select id="incYear" aria-label="Year"></select><span class="sp"></span><button data-act="add-income">Add income</button></div>
+    <div class="billtop">
+      <div><h2 id="incHead"></h2><p id="incSub"></p></div>
+      <div><div class="ic" id="incChart"></div><div class="icl" id="incLabels"></div><div class="key"><span><i></i>Customers</span><span><i class="own"></i>My own sites</span></div></div>
+    </div>
+    <p class="hint">Customer income comes from invoices you mark paid in Billing, counted on the day they were paid. Use Add income for what your own sites earn. Select a month in the chart to see only that month.</p>
+    <div id="incTables"></div>
   </section>
   <section id="v-billing" hidden>
     <div class="billtop">
@@ -167,6 +195,7 @@ body[data-auth=out] #login{display:block}
   <div id="dlgBody"></div>
   <div class="dacts"><button type="button" class="ghost" id="dlgDel" data-act="del">Delete</button><span class="sp"></span><button type="button" class="ghost" id="dlgCancel" data-act="close">Cancel</button><button type="submit" id="dlgSave">Save</button></div>
 </form></dialog>
+<div class="tip" id="tip" aria-hidden="true" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -177,7 +206,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const TODAY=ymd(new Date()),THIS=TODAY.slice(0,7);
-const S={sites:[],clients:[],invoices:[],settings:{}};
+const S={sites:[],clients:[],invoices:[],income:[],settings:{}};
+let incYear=TODAY.slice(0,4),incMonth='';
 let db=null,month=THIS,loaded=false,onSave=null,onDel=null,delArm=false,curFields=[];
 const cur=()=>(S.settings.currency||'RM').slice(0,6);
 const money=n=>cur()+' '+(Number(n)||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -198,6 +228,12 @@ const apex=d=>{const p=d.split('.');return SUF.includes(p.slice(-2).join('.'))?p
 const byName=(a,b)=>String(a.name||'').localeCompare(String(b.name||''));
 const client=id=>S.clients.find(c=>c.id===id);
 const cName=id=>(client(id)||{}).name||'';
+// Sites saved before the type existed: a linked client means it is a customer site.
+const ownerOf=s=>['My own','Customer'].includes(s.owner)?s.owner:s.clientId?'Customer':'My own';
+// Money received: paid invoices (customers) plus income entries (own sites).
+const received=()=>[
+ ...S.invoices.filter(i=>i.status==='paid').map(i=>({date:isD(i.paidOn)?i.paidOn:isD(i.due)?i.due:isP(i.period)?i.period+'-01':'',amount:Number(i.amount)||0,own:false,key:'c:'+i.clientId,name:cName(i.clientId)||'Deleted client',what:i.item||'Invoice'})),
+ ...S.income.map(i=>({id:i.id,date:i.date||'',amount:Number(i.amount)||0,own:true,key:'s:'+i.siteId,name:(S.sites.find(s=>s.id===i.siteId)||{}).name||(i.siteId?'Deleted site':'No site'),what:[i.source,i.notes].filter(Boolean).join(' · ')}))];
 const invState=i=>i.status==='paid'?'paid':(isD(i.due)&&i.due<TODAY?'overdue':'due');
 const badge=i=>{const s=invState(i);return `<span class="st ${s}">${{paid:'Paid',due:'Due',overdue:'Overdue'}[s]}</span>`};
 const need=()=>{if(!db)throw{message:'Storage is not connected in this view.'}};
@@ -206,9 +242,10 @@ let tt;const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('o
 const note=t=>{const el=$('#note');el.textContent=t;el.hidden=!t};
 
 const F={
- site:[{k:'name',l:'Site name',req:1},{k:'domain',l:'Domain',ph:'example.com'},{k:'clientId',l:'Client',t:'client'},{k:'host',l:'Hosting',t:'sel',o:['Cloudflare','SiteGround','Vercel','Other']},{k:'status',l:'Status',t:'sel',o:['Live','Building','Paused']},{k:'stack',l:'Stack',ph:'WordPress, Cloudflare Pages…'},{k:'cfDns',l:'DNS is managed on Cloudflare',t:'chk'},{k:'domainRenew',l:'Domain renews',t:'date'},{k:'hostRenew',l:'Hosting renews',t:'date'},{k:'admin',l:'Admin link',ph:'Automatic for WordPress'},{k:'cf',l:'Cloudflare link',ph:'Automatic from account ID'},{k:'hostUrl',l:'Hosting panel link',ph:'Automatic for SiteGround'},{k:'repo',l:'Repo link',ph:'github.com/…'},{k:'notes',l:'Notes',t:'area'}],
+ site:[{k:'name',l:'Site name',req:1},{k:'domain',l:'Domain',ph:'example.com'},{k:'owner',l:'Site type',t:'sel',o:['My own','Customer']},{k:'clientId',l:'Client',t:'client'},{k:'host',l:'Hosting',t:'sel',o:['Cloudflare','SiteGround','Vercel','Other']},{k:'status',l:'Status',t:'sel',o:['Live','Building','Paused']},{k:'stack',l:'Stack',ph:'WordPress, Cloudflare Pages…'},{k:'cfDns',l:'DNS is managed on Cloudflare',t:'chk'},{k:'domainRenew',l:'Domain renews',t:'date'},{k:'hostRenew',l:'Hosting renews',t:'date'},{k:'admin',l:'Admin link',ph:'Automatic for WordPress'},{k:'cf',l:'Cloudflare link',ph:'Automatic from account ID'},{k:'hostUrl',l:'Hosting panel link',ph:'Automatic for SiteGround'},{k:'repo',l:'Repo link',ph:'github.com/…'},{k:'notes',l:'Notes',t:'area'}],
  client:[{k:'name',l:'Client or company',req:1},{k:'contact',l:'Contact person'},{k:'phone',l:'WhatsApp number',ph:'60123456789'},{k:'email',l:'Email'},{k:'plan',l:'Monthly fee',t:'num'},{k:'billingDay',l:'Due day of month (1–28)',t:'num'},{k:'active',l:'Bill this client every month',t:'chk'},{k:'notes',l:'Notes',t:'area'}],
  inv:[{k:'clientId',l:'Client',t:'client',req:1},{k:'period',l:'Month',t:'month'},{k:'item',l:'Description',ph:'Monthly maintenance'},{k:'amount',l:'Amount',t:'num'},{k:'due',l:'Due date',t:'date'}],
+ income:[{k:'siteId',l:'Site',t:'site'},{k:'source',l:'Source',t:'sel',o:['Product sales','Ads','Affiliate','Subscriptions','Other']},{k:'amount',l:'Amount received',t:'num',req:1},{k:'date',l:'Received on',t:'date',req:1},{k:'notes',l:'Notes',t:'area'}],
  pay:[{k:'amount',l:'Amount received',t:'num'},{k:'paidOn',l:'Paid on',t:'date'},{k:'method',l:'Method',t:'sel',o:['DuitNow','Bank transfer','Card / online','Cash','Other']},{k:'ref',l:'Reference',ph:'Transaction ID'}],
  settings:[{k:'cfAccount',l:'Cloudflare account ID',ph:'32 characters, from your dashboard URL'},{k:'currency',l:'Currency label',ph:'RM'}]
 };
@@ -216,6 +253,7 @@ function field(f,v){const id='f_'+f.k,val=v[f.k];let inp;
  if(f.t==='chk')return `<label class="chk"><input type="checkbox" id="${id}"${val?' checked':''}> ${esc(f.l)}</label>`;
  if(f.t==='sel')inp=`<select id="${id}">${f.o.map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
  else if(f.t==='client')inp=`<select id="${id}"><option value="">None</option>${[...S.clients].sort(byName).map(c=>`<option value="${esc(c.id)}"${c.id===val?' selected':''}>${esc(c.name)}</option>`).join('')}</select>`;
+ else if(f.t==='site')inp=`<select id="${id}"><option value="">None</option>${S.sites.filter(s=>ownerOf(s)==='My own'||s.id===val).sort(byName).map(s=>`<option value="${esc(s.id)}"${s.id===val?' selected':''}>${esc(s.name)}</option>`).join('')}</select>`;
  else if(f.t==='area')inp=`<textarea id="${id}" rows="3">${esc(val)}</textarea>`;
  else inp=`<input id="${id}" type="${{num:'number',date:'date',month:'month'}[f.t]||'text'}"${f.t==='num'?' step="0.01" min="0" inputmode="decimal"':''} value="${esc(val)}" placeholder="${esc(f.ph||'')}">`;
  return `<label class="fld${f.t==='area'?' full':''}" for="${id}"><span>${esc(f.l)}${f.req?' *':''}</span>${inp}</label>`;
@@ -241,19 +279,23 @@ function siteLinks(s){const dom=cleanDom(s.domain),ok=okDom(dom),L=[];
  if(https(s.repo))L.push(['Repo',s.repo]);
  return L}
 const ren=(l,d)=>{const n=days(d);if(n===null)return '';const c=n<0?'bad':n<=30?'warn':'';return `<span class="ren ${c}">${l} <b>${n<0?'expired '+(-n)+'d ago':n===0?'today':'in '+n+'d'}</b></span>`};
-function card(s){const dom=cleanDom(s.domain),hc={Cloudflare:'cf',SiteGround:'sg'}[s.host]||'',st=['Live','Building','Paused'].includes(s.status)?s.status:'Live',cn=cName(s.clientId),r=ren('Domain',s.domainRenew)+ren('Hosting',s.hostRenew);
+function card(s){const earned=sum(S.income.filter(i=>i.siteId===s.id&&String(i.date).startsWith(THIS.slice(0,4)))), dom=cleanDom(s.domain),hc={Cloudflare:'cf',SiteGround:'sg'}[s.host]||'',st=['Live','Building','Paused'].includes(s.status)?s.status:'Live',cn=cName(s.clientId),r=ren('Domain',s.domainRenew)+ren('Hosting',s.hostRenew);
  return `<article class="card"><div class="ch"><div><h3>${esc(s.name||dom||'Untitled site')}</h3>${okDom(dom)?`<a class="dom" href="https://${esc(dom)}" target="_blank" rel="noopener">${esc(dom)}</a>`:'<span class="dom">No domain yet</span>'}</div><span class="chip ${hc}">${esc(s.host||'Other')}</span></div>
- <p class="meta"><span class="dot ${st}"></span>${esc(st)}${s.stack?' · '+esc(s.stack):''}${cn?' · '+esc(cn):''}</p>${s.notes?`<p class="nt">${esc(s.notes)}</p>`:''}
+ <p class="meta"><span class="dot ${st}"></span>${esc(st)}${s.stack?' · '+esc(s.stack):''}${cn?' · '+esc(cn):''}</p>${earned?`<p class="meta">${esc(money(earned))} earned in ${THIS.slice(0,4)}</p>`:''}${s.notes?`<p class="nt">${esc(s.notes)}</p>`:''}
  ${(()=>{const L=siteLinks(s);return L.length?`<div class="links">${L.map(([l,u])=>`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>`:''})()}
  <div class="cf2"><div class="rens">${r||'<span class="ren">No renewal dates yet</span>'}</div><button class="ghost" data-act="edit-site" data-id="${esc(s.id)}">Edit</button></div></article>`}
 function renderSites(){const q=$('#q').value.trim().toLowerCase(),h=$('#hostF').value;
  const list=S.sites.filter(s=>(!h||(s.host||'Other')===h)&&(!q||[s.name,s.domain,cName(s.clientId),s.stack,s.notes].join(' ').toLowerCase().includes(q))).sort(byName);
  $('#cfHint').hidden=!!S.settings.cfAccount||!S.sites.some(s=>s.host==='Cloudflare'||s.cfDns);
- $('#siteGrid').innerHTML=!loaded?'<div class="empty">Loading your sites…</div>':list.length?list.map(card).join(''):`<div class="empty">${S.sites.length?'No sites match that search.':'No sites yet. Add your first site to get its quick links.'}</div>`}
+ const group=(o,title,add,none)=>{const all=S.sites.filter(s=>ownerOf(s)===o),v=list.filter(s=>ownerOf(s)===o);
+  return `<section class="grp"><div class="gh"><h2>${title}</h2><span class="meta">${all.length}</span><button data-act="add-site" data-owner="${o}">${add}</button></div><div class="grid">${v.length?v.map(card).join(''):`<div class="empty">${all.length?'No sites match that search.':none}</div>`}</div></section>`};
+ const own=$('#ownF').value;
+ $('#siteGrid').innerHTML=!loaded?'<div class="empty">Loading your sites…</div>':(own==='Customer'?'':group('My own','My own sites','Add my site','No sites of your own yet.'))+(own==='My own'?'':group('Customer','Customer sites','Add customer site','No customer sites yet.'))}
 function renderFigs(){const mi=S.invoices.filter(i=>i.period===THIS),out=S.invoices.filter(i=>i.status!=='paid'),od=out.filter(i=>invState(i)==='overdue');
  const soon=S.sites.flatMap(s=>[s.domainRenew,s.hostRenew]).filter(d=>{const n=days(d);return n!==null&&n<=30}).length;
+ const rec=received(),yr=THIS.slice(0,4),inP=p=>sum(rec.filter(x=>x.date.startsWith(p))),own=S.sites.filter(s=>ownerOf(s)==='My own').length;
  const fg=(v,l,a)=>`<div class="fg${a?' alert':''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
- $('#figs').innerHTML=fg(S.sites.length,`sites · ${S.sites.filter(s=>s.status==='Live'||!s.status).length} live`)+fg(soon,'renewals due in 30 days',soon>0)+fg(money(sum(mi.filter(i=>i.status==='paid'))),`collected in ${mLabel(THIS)} of ${money(sum(mi))}`)+fg(money(sum(out)),od.length?`outstanding · ${od.length} overdue`:'outstanding',od.length>0)}
+ $('#figs').innerHTML=fg(money(inP(THIS)),`income in ${mLabel(THIS)} · ${money(inP(addM(THIS,-1)))} in ${mLabel(addM(THIS,-1))}`)+fg(money(inP(yr)),`income in ${yr}`)+fg(S.sites.length,`sites · ${own} my own, ${S.sites.length-own} customer · ${S.sites.filter(s=>s.status==='Live'||!s.status).length} live`)+fg(soon,'renewals due in 30 days',soon>0)+fg(money(sum(mi.filter(i=>i.status==='paid'))),`paid of ${money(sum(mi))} invoiced for ${mLabel(THIS)}`)+fg(money(sum(out)),od.length?`outstanding · ${od.length} overdue`:'outstanding',od.length>0)}
 function invRow(i,showP){const s=invState(i);
  return `<tr><td data-l="Client"><div><b>${esc(cName(i.clientId)||'Deleted client')}</b><small>${esc(i.item||'Invoice')}${showP?' · '+esc(mLabel(i.period)):''}</small></div></td><td class="num" data-l="Amount">${esc(money(i.amount))}</td><td class="nw" data-l="Due">${esc(fmtD(i.due))}</td><td data-l="Status"><div>${badge(i)}${s==='paid'?`<small>${esc(fmtD(i.paidOn))}${i.method?' · '+esc(i.method):''}${i.ref?' · '+esc(i.ref):''}</small>`:''}</div></td><td class="ac"><div class="acts">${s==='paid'?`<button class="ghost" data-act="unpay" data-id="${esc(i.id)}">Undo</button>`:`<button data-act="pay" data-id="${esc(i.id)}">Mark paid</button><button class="ghost" data-act="remind" data-id="${esc(i.id)}">Remind</button>`}<button class="ghost" data-act="edit-inv" data-id="${esc(i.id)}">Edit</button></div></td></tr>`}
 const tbl=rows=>`<div class="tw"><table class="stack"><thead><tr><th>Client</th><th class="num">Amount</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -268,14 +310,37 @@ function renderBilling(){$('#month').value=month;
  const older=S.invoices.filter(i=>isP(i.period)&&i.period<month&&i.status!=='paid').sort((a,b)=>a.period.localeCompare(b.period));
  $('#older').innerHTML=older.length?`<h4>Unpaid from earlier months · ${esc(money(sum(older)))}</h4>`+tbl(older.map(i=>invRow(i,1)).join('')):'';
  $('#sampleNote').hidden=!S.invoices.some(i=>i.sample)}
+function renderIncome(){const all=received(),ys=[...new Set([THIS.slice(0,4),incYear,...all.map(x=>x.date.slice(0,4)).filter(Boolean)])].sort().reverse();
+ $('#incYear').innerHTML=ys.map(y=>`<option${y===incYear?' selected':''}>${esc(y)}</option>`).join('');
+ const yr=all.filter(x=>x.date.startsWith(incYear)),split=v=>({own:sum(v.filter(x=>x.own)),cus:sum(v.filter(x=>!x.own))});
+ const ms=Array.from({length:12},(_,k)=>{const p=incYear+'-'+pad(k+1);return{p,...split(yr.filter(x=>x.date.startsWith(p)))}}),max=Math.max(1,...ms.map(m=>m.own+m.cus));
+ const h=n=>n>0?Math.max(3,Math.round(n/max*170)):0,bar=(n,c)=>n>0?`<i class="${c}" style="height:${h(n)}px"></i>`:'';
+ $('#incChart').innerHTML=ms.map(m=>{const n=m.own+m.cus;return `<button type="button" data-act="inc-month" data-id="${m.p}" data-own="${m.own}" data-cus="${m.cus}" aria-pressed="${m.p===incMonth}" aria-label="${esc(`${mLabel(m.p,1)}: ${money(n)}, customers ${money(m.cus)}, my own sites ${money(m.own)}`)}">${n>0&&(n===max||m.p===incMonth||m.p===THIS)?`<span class="cv">${esc(short(n))}</span>`:''}${bar(m.own,'own')}${bar(m.cus,'cus')}</button>`}).join('');
+ $('#incLabels').innerHTML=ms.map(m=>`<span class="${m.p===incMonth?'on':''}">${esc(mLabel(m.p).replace(/ \d{4}$/,''))}</span>`).join('');
+ const rows=incMonth?yr.filter(x=>x.date.startsWith(incMonth)):yr,s=split(rows),when=incMonth?mLabel(incMonth,1):incYear;
+ $('#incHead').textContent=`${money(s.own+s.cus)} received in ${when}`;
+ $('#incSub').textContent=`${money(s.cus)} from customers · ${money(s.own)} from my own sites`;
+ if(!rows.length){$('#incTables').innerHTML=`<div class="empty">No income recorded for ${esc(when)} yet.</div>`;return}
+ const by={};for(const x of rows)(by[x.key]=by[x.key]||{name:x.name,own:x.own,amount:0}).amount+=x.amount;
+ const type=x=>x.own?'My own':'Customer';
+ $('#incTables').innerHTML=`<h4>Where it came from</h4><div class="tw"><table class="stack"><thead><tr><th>Site or client</th><th>Type</th><th class="num">Income</th></tr></thead><tbody>${Object.values(by).sort((a,b)=>b.amount-a.amount).map(x=>`<tr><td data-l="Site or client"><b>${esc(x.name)}</b></td><td data-l="Type">${type(x)}</td><td class="num" data-l="Income">${esc(money(x.amount))}</td></tr>`).join('')}</tbody></table></div>
+ <h4>Payments received</h4><div class="tw"><table class="stack"><thead><tr><th>Date</th><th>From</th><th>Type</th><th class="num">Amount</th><th></th></tr></thead><tbody>${[...rows].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td class="nw" data-l="Date">${esc(fmtD(x.date))}</td><td data-l="From"><div><b>${esc(x.name)}</b><small>${esc(x.what)}</small></div></td><td data-l="Type">${type(x)}</td><td class="num" data-l="Amount">${esc(money(x.amount))}</td><td class="ac">${x.id?`<div class="acts"><button class="ghost" data-act="edit-income" data-id="${esc(x.id)}">Edit</button></div>`:''}</td></tr>`).join('')}</tbody></table></div>`}
+function showTip(b){const el=$('#tip'),own=+b.dataset.own,cus=+b.dataset.cus;el.textContent='';
+ const row=(v,l,c)=>{const d=document.createElement('div');if(c!==undefined){const k=document.createElement('i');k.className=c;d.append(k)}const s=document.createElement('b');s.textContent=money(v);d.append(s,l);el.append(d)};
+ row(own+cus,mLabel(b.dataset.id));row(cus,'Customers','');row(own,'My own sites','own');el.hidden=false;
+ const r=b.getBoundingClientRect();el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,r.left+r.width/2-el.offsetWidth/2))+'px';el.style.top=Math.max(8,r.top-el.offsetHeight-6)+'px'}
+const hideTip=()=>{$('#tip').hidden=true};
 function renderClients(){const el=$('#clTable');
  if(!S.clients.length){el.innerHTML='<div class="empty">No clients yet. Add one to start monthly billing.</div>';return}
  el.innerHTML=`<div class="tw"><table class="stack"><thead><tr><th>Client</th><th class="num">Monthly fee</th><th class="num">Sites</th><th class="num">Paid to date</th><th class="num">Outstanding</th><th></th></tr></thead><tbody>${[...S.clients].sort(byName).map(c=>{const v=S.invoices.filter(i=>i.clientId===c.id),out=sum(v.filter(i=>i.status!=='paid'));
   return `<tr><td data-l="Client"><div><b>${esc(c.name)}</b><small>${esc([c.contact,c.phone].filter(Boolean).join(' · '))}${c.active?'':' · not billed monthly'}</small></div></td><td class="num" data-l="Monthly fee">${c.plan?esc(money(c.plan)):'–'}</td><td class="num" data-l="Sites">${S.sites.filter(s=>s.clientId===c.id).length}</td><td class="num" data-l="Paid to date">${esc(money(sum(v.filter(i=>i.status==='paid'))))}</td><td class="num" data-l="Outstanding">${out?`<b style="color:var(--red)">${esc(money(out))}</b>`:esc(money(0))}</td><td class="ac"><div class="acts"><button class="ghost" data-act="hist" data-id="${esc(c.id)}">History</button><button class="ghost" data-act="edit-client" data-id="${esc(c.id)}">Edit</button></div></td></tr>`}).join('')}</tbody></table></div>`}
-function render(){renderFigs();renderSites();renderBilling();renderClients()}
+function render(){renderFigs();renderSites();renderIncome();renderBilling();renderClients()}
 
 const col=k=>db.collection(k);
-function editSite(s){const id=s&&s.id;openForm(s?'Edit site':'Add site',F.site,s||{host:'Cloudflare',status:'Live'},async o=>{need();o.domain=cleanDom(o.domain);for(const k of['admin','cf','hostUrl','repo'])o[k]=normUrl(o[k]);o.updated=TODAY;await(id?col('sites').doc(id):col('sites').doc()).set(o);toast('Site saved')},id&&(async()=>{need();await col('sites').doc(id).delete();toast('Site deleted')}))}
+function editSite(s,owner){const id=s&&s.id;openForm(s?'Edit site':owner==='Customer'?'Add customer site':'Add my site',F.site,s?{...s,owner:ownerOf(s)}:{host:'Cloudflare',status:'Live',owner},async o=>{need();if(o.owner==='My own')o.clientId='';o.domain=cleanDom(o.domain);for(const k of['admin','cf','hostUrl','repo'])o[k]=normUrl(o[k]);o.updated=TODAY;await(id?col('sites').doc(id):col('sites').doc()).set(o);toast('Site saved')},id&&(async()=>{need();await col('sites').doc(id).delete();toast('Site deleted')}));
+ const sync=()=>{$('#f_clientId').closest('.fld').hidden=$('#f_owner').value==='My own'};$('#f_owner').addEventListener('change',sync);sync()}
+// Income entries live in the invoices collection with kind:'income', so the database needs no change.
+function editIncome(i){const id=i&&i.id;openForm(i?'Edit income':'Add income from my own site',F.income,i||{date:TODAY},async o=>{need();if(!(o.amount>0))throw{message:'Enter an amount above zero.'};await(id?col('invoices').doc(id):col('invoices').doc()).set({...o,kind:'income'});toast('Income saved')},id&&(async()=>{need();await col('invoices').doc(id).delete();toast('Income deleted')}))}
 function editClient(c){const id=c&&c.id;openForm(c?'Edit client':'Add client',F.client,c||{active:true,billingDay:1},async o=>{need();o.billingDay=Math.min(28,Math.max(1,parseInt(o.billingDay)||1));o.phone=String(o.phone||'').replace(/[^\d+]/g,'');await(id?col('clients').doc(id):col('clients').doc()).set(o);toast('Client saved')},id&&(async()=>{need();await col('clients').doc(id).delete();toast('Client deleted. Their invoices are kept.')}))}
 function editInv(i){if(!S.clients.length&&!i){toast('Add a client first');return}const id=i&&i.id;
  openForm(i?'Edit invoice':'One-off invoice',F.inv,i||{period:month,item:'',due:TODAY},async o=>{need();if(id)await col('invoices').doc(id).update(o);else await col('invoices').doc().set({...o,status:'unpaid',created:TODAY});toast('Invoice saved')},id&&(async()=>{need();await col('invoices').doc(id).delete();toast('Invoice deleted')}))}
@@ -295,7 +360,10 @@ async function copy(){const ta=$('#cpTxt');try{await navigator.clipboard.writeTe
 
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,inv=()=>S.invoices.find(x=>x.id===id);
  try{switch(a){
-  case 'add-site':editSite();break;
+  case 'add-site':editSite(null,b.dataset.owner);break;
+  case 'add-income':editIncome();break;
+  case 'edit-income':editIncome(S.income.find(x=>x.id===id));break;
+  case 'inc-month':hideTip();incMonth=incMonth===id?'':id;renderIncome();$(`#incChart [data-id="${id}"]`).focus();break;
   case 'edit-site':editSite(S.sites.find(x=>x.id===id));break;
   case 'add-client':editClient();break;
   case 'edit-client':editClient(client(id));break;
@@ -317,8 +385,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  }}catch(err){b.disabled=false;toast(errMsg(err))}});
 $('#q').addEventListener('input',renderSites);
 $('#hostF').addEventListener('change',renderSites);
+$('#ownF').addEventListener('change',renderSites);
+$('#incYear').addEventListener('change',e=>{incYear=e.target.value;incMonth='';renderIncome()});
+for(const ev of['pointerover','focusin'])$('#incChart').addEventListener(ev,e=>{const b=e.target.closest('button');if(b)showTip(b)});
+for(const ev of['pointerleave','focusout'])$('#incChart').addEventListener(ev,hideTip);
+addEventListener('scroll',hideTip,{passive:true});
 $('#month').addEventListener('change',e=>{if(isP(e.target.value)){month=e.target.value;renderBilling()}});
-const views=['sites','billing','clients'];
+const views=['sites','income','billing','clients'];
 function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'sites';for(const x of views){$('#v-'+x).hidden=x!==v;$('#t-'+x).setAttribute('aria-current',x===v?'page':'false')}}
 addEventListener('hashchange',route);
 route();render();
@@ -328,8 +401,8 @@ let sb=null,uid=null;
 const COLS=['sites','clients','invoices','settings'];
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 async function loadAll(){const{data,error}=await sb.from('docs').select('collection,id,data');if(error)throw error;
- const N={sites:[],clients:[],invoices:[],settings:{}};
- for(const r of data){if(r.collection==='settings'){if(r.id==='main')N.settings={...r.data}}else if(N[r.collection])N[r.collection].push({...r.data,id:r.id})}
+ const N={sites:[],clients:[],invoices:[],income:[],settings:{}};
+ for(const r of data){if(r.collection==='settings'){if(r.id==='main')N.settings={...r.data}}else if(r.collection==='invoices'&&r.data.kind==='income')N.income.push({...r.data,id:r.id});else if(N[r.collection])N[r.collection].push({...r.data,id:r.id})}
  Object.assign(S,N);loaded=true;render()}
 const store={
  async set(c,id,d){const{id:_omit,...data}=d;const{error}=await sb.from('docs').upsert({user_id:uid,collection:c,id,data,updated_at:new Date().toISOString()},{onConflict:'user_id,collection,id'});if(error)throw error;await loadAll()},
@@ -339,7 +412,7 @@ const ref=(c,id)=>({set:d=>store.set(c,id,d),update:d=>store.update(c,id,d),dele
 const shim={collection:c=>({doc:id=>ref(c,id||newId())}),doc:p=>{const[c,id]=p.split('/');return ref(c,id)}};
 function backup(){openInfo('Backup',`<p class="meta">Download everything as a JSON file, or restore from one. Importing adds or overwrites items with the same id; nothing is deleted.</p><div class="row" style="margin-top:12px"><button type="button" data-act="export">Download backup</button><label class="btn ghost" for="impFile">Import backup…</label><input type="file" id="impFile" accept=".json,application/json" hidden></div>`);
  $('#impFile').addEventListener('change',importJson)}
-function exportJson(){const records=[...S.sites.map(x=>['sites',x]),...S.clients.map(x=>['clients',x]),...S.invoices.map(x=>['invoices',x]),['settings',{...S.settings,id:'main'}]].map(([collection,x])=>{const{id,...data}=x;return{collection,id,data}});
+function exportJson(){const records=[...S.sites.map(x=>['sites',x]),...S.clients.map(x=>['clients',x]),...S.invoices.map(x=>['invoices',x]),...S.income.map(x=>['invoices',x]),['settings',{...S.settings,id:'main'}]].map(([collection,x])=>{const{id,...data}=x;return{collection,id,data}});
  const blob=new Blob([JSON.stringify({app:'site-desk',version:1,exported:TODAY,records},null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='site-desk-backup-'+TODAY+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 async function importJson(e){const f=e.target.files&&e.target.files[0];if(!f)return;
@@ -348,7 +421,7 @@ async function importJson(e){const f=e.target.files&&e.target.files[0];if(!f)ret
   const{error}=await sb.from('docs').upsert(recs.map(r=>({user_id:uid,collection:r.collection,id:String(r.id).slice(0,120),data:r.data,updated_at:new Date().toISOString()})),{onConflict:'user_id,collection,id'});if(error)throw error;
   await loadAll();dlg.close();toast(`Imported ${recs.length} items`)}catch(err){toast(errMsg(err))}}
 async function onAuth(session){uid=session&&session.user?session.user.id:null;document.body.dataset.auth=uid?'in':'out';
- if(!uid){db=null;Object.assign(S,{sites:[],clients:[],invoices:[],settings:{}});loaded=false;note('');render();return}
+ if(!uid){db=null;Object.assign(S,{sites:[],clients:[],invoices:[],income:[],settings:{}});loaded=false;note('');render();return}
  db=shim;try{await loadAll();note('')}catch(err){note('Could not load your data: '+errMsg(err))}}
 $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;const b=$('#loginBtn');b.disabled=true;$('#loginErr').textContent='';
  const{error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});b.disabled=false;if(error)$('#loginErr').textContent=error.message;else $('#pw').value=''});
