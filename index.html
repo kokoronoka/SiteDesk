@@ -117,6 +117,20 @@ a.dom:hover{color:var(--ink);text-decoration:underline}
 .paper .paid{margin-top:22px;font-weight:600;color:#17703f}
 .sign{display:grid;grid-template-columns:2fr 1fr;gap:32px;margin-top:56px}
 .sign div{border-top:1px solid #1b2230;padding-top:6px;font-size:13px;color:#5b6475}
+.cmped{width:auto;min-width:100%}
+.cmped th,.cmped td{padding:4px;border:0;vertical-align:middle}
+.cmped input{min-width:110px}
+.cmped .rf{min-width:160px}
+.cmped td button{min-height:36px;padding:0 10px;font-size:13px}
+.crl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);min-height:36px;cursor:pointer;white-space:nowrap}
+.crl input{width:18px;height:18px;min-height:0;min-width:0;accent-color:var(--rose)}
+.paper .cmpt th,.paper .cmpt td{text-align:center}
+.paper .cmpt th:first-child,.paper .cmpt td:first-child{text-align:left}
+.paper .cmpt thead th{color:#1b2230;font-size:13px;font-weight:600;vertical-align:bottom}
+.paper .cmpt .rec{background:#eef4ff}
+.paper .cmpt .rtag{display:block;font-size:11px;font-weight:600;color:#1f5fd6}
+.paper .cmpt .cp td{font-weight:600;border-bottom:0}
+.paper .no{color:#9aa3b2}
 .empty{grid-column:1/-1;padding:36px 20px;text-align:center;color:var(--mut);border:1px dashed var(--ln);border-radius:14px}
 .billtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 32px;align-items:end;margin-bottom:26px}
 .billtop p{margin:6px 0 0;color:var(--mut);font-size:15px}
@@ -237,7 +251,7 @@ body.docmode .paper{max-width:none;border-radius:0;padding:0;-webkit-print-color
   <div class="dacts"><button type="button" class="ghost" id="dlgDel" data-act="del">Delete</button><span class="sp"></span><button type="button" class="ghost" id="dlgCancel" data-act="close">Cancel</button><button type="submit" id="dlgSave">Save</button></div>
 </form></dialog>
 <div id="doc" hidden>
-  <div class="docbar"><button data-act="doc-print">Print or save PDF</button><button class="ghost" data-act="doc-msg">WhatsApp message</button><button class="ghost" data-act="doc-edit">Edit</button><span class="sp"></span><button class="ghost" data-act="doc-close" id="docClose">Close</button></div>
+  <div class="docbar"><button data-act="doc-print">Print or save PDF</button><button class="ghost" data-act="doc-msg">WhatsApp message</button><button class="ghost" data-act="doc-cmp" id="docCmp" hidden></button><button class="ghost" data-act="doc-edit">Edit</button><span class="sp"></span><button class="ghost" data-act="doc-close" id="docClose">Close</button></div>
   <p class="docbar note" id="docHint" hidden><span class="sp">Add your business and bank details in Settings so they print on your documents.</span><button class="ghost" data-act="settings">Open Settings</button></p>
   <div id="paper"></div>
 </div>
@@ -303,7 +317,7 @@ const F={
  site:[{k:'name',l:'Site name',req:1},{k:'domain',l:'Domain',ph:'example.com'},{k:'owner',l:'Site type',t:'sel',o:['My own','Customer']},{k:'clientId',l:'Client',t:'client'},{k:'host',l:'Hosting',t:'sel',o:['Cloudflare','SiteGround','Vercel','Other']},{k:'status',l:'Status',t:'sel',o:['Live','Building','Paused']},{k:'stack',l:'Stack',ph:'WordPress, Cloudflare Pages…'},{k:'cfDns',l:'DNS is managed on Cloudflare',t:'chk'},{k:'domainRenew',l:'Domain renews',t:'date'},{k:'hostRenew',l:'Hosting renews',t:'date'},{k:'admin',l:'Admin link',ph:'Automatic for WordPress'},{k:'cf',l:'Cloudflare link',ph:'Automatic from account ID'},{k:'hostUrl',l:'Hosting panel link',ph:'Automatic for SiteGround'},{k:'repo',l:'Repo link',ph:'github.com/…'},{k:'notes',l:'Notes',t:'area'}],
  client:[{k:'name',l:'Client or company',req:1},{k:'contact',l:'Contact person'},{k:'phone',l:'WhatsApp number',ph:'60123456789'},{k:'email',l:'Email'},{k:'address',l:'Billing address',t:'area'},{k:'plan',l:'Monthly fee',t:'num'},{k:'billingDay',l:'Due day of month (1–28)',t:'num'},{k:'active',l:'Bill this client every month',t:'chk'},{k:'notes',l:'Notes',t:'area'}],
  inv:[{k:'clientId',l:'Client',t:'client',req:1},{k:'period',l:'Billing month',t:'month'},{k:'date',l:'Invoice date',t:'date',req:1},{k:'due',l:'Due date',t:'date'},{k:'items',l:'Items',t:'items'},{k:'taxRate',l:'Tax % (empty for none)',t:'num'},{k:'notes',l:'Notes on the invoice',t:'area'}],
- quote:[{k:'clientId',l:'Customer',t:'client',req:1},{k:'status',l:'Status',t:'sel',o:['Draft','Sent','Accepted','Declined']},{k:'date',l:'Quotation date',t:'date',req:1},{k:'validUntil',l:'Valid until',t:'date'},{k:'items',l:'Items',t:'items'},{k:'taxRate',l:'Tax % (empty for none)',t:'num'},{k:'notes',l:'Notes on the quotation',t:'area'}],
+ quote:[{k:'clientId',l:'Customer',t:'client',req:1},{k:'status',l:'Status',t:'sel',o:['Draft','Sent','Accepted','Declined']},{k:'date',l:'Quotation date',t:'date',req:1},{k:'validUntil',l:'Valid until',t:'date'},{k:'items',l:'Items',t:'items'},{k:'taxRate',l:'Tax % (empty for none)',t:'num'},{k:'notes',l:'Notes on the quotation',t:'area'},{k:'cmpOn',l:'Show a comparison table on this quotation',t:'chk'},{k:'cmp',l:'Comparison table',t:'cmp'}],
  income:[{k:'siteId',l:'Site',t:'site'},{k:'source',l:'Source',t:'sel',o:['Product sales','Ads','Affiliate','Subscriptions','Other']},{k:'amount',l:'Amount received',t:'num',req:1},{k:'date',l:'Received on',t:'date',req:1},{k:'notes',l:'Notes',t:'area'}],
  pay:[{k:'amount',l:'Amount received',t:'num'},{k:'paidOn',l:'Paid on',t:'date'},{k:'method',l:'Method',t:'sel',o:['DuitNow','Bank transfer','Card / online','Cash','Other']},{k:'ref',l:'Reference',ph:'Transaction ID'}],
  settings:[{k:'_h1',l:'Your business, printed on quotations and invoices',t:'head'},{k:'bizName',l:'Business name'},{k:'bizReg',l:'Registration no.',ph:'SSM number'},{k:'bizEmail',l:'Email'},{k:'bizPhone',l:'Phone'},{k:'bizAddress',l:'Address',t:'area'},{k:'_h2',l:'Payment details',t:'head'},{k:'bankName',l:'Bank',ph:'Maybank'},{k:'bankAccName',l:'Account name'},{k:'bankAcc',l:'Account number'},{k:'payTerms',l:'Invoices due after (days)',t:'num',ph:'14'},{k:'quoteDays',l:'Quotations valid for (days)',t:'num',ph:'30'},{k:'taxLabel',l:'Tax name',ph:'SST'},{k:'taxRate',l:'Default tax % (empty for none)',t:'num'},{k:'docNotes',l:'Terms printed on every document',t:'area'},{k:'_h3',l:'App',t:'head'},{k:'cfAccount',l:'Cloudflare account ID',ph:'32 characters, from your dashboard URL'},{k:'currency',l:'Currency label',ph:'RM'}]
@@ -311,9 +325,26 @@ const F={
 const lineRow=l=>`<div class="itm"><input class="d" aria-label="Description" placeholder="Description" value="${esc(l.d)}"><input class="q" type="number" step="any" min="0" inputmode="decimal" aria-label="Quantity" value="${esc(l.q??1)}"><input class="p" type="number" step="0.01" inputmode="decimal" aria-label="Unit price" placeholder="0.00" value="${esc(l.p)}"><button type="button" class="ghost" data-act="del-line" aria-label="Remove line">✕</button></div>`;
 const readLines=()=>[...document.querySelectorAll('#f_items .itm:not(.ih)')].map(r=>({d:r.querySelector('.d').value.trim(),q:Number(r.querySelector('.q').value)||0,p:Number(r.querySelector('.p').value)||0})).filter(l=>l.d||l.p);
 function updTotal(){if(!$('#f_items'))return;const t=calc({items:readLines(),taxRate:($('#f_taxRate')||{}).value});$('#itemsTotal').textContent='Total '+money(t.total)+(t.rate?` incl. ${money(t.tax)} tax`:'')}
+// Comparison table: packages as columns, features as rows, each quotation can switch it on or off.
+const CMP0={title:'Compare packages',opts:[{n:'Basic',p:null},{n:'Standard',p:null},{n:'Premium',p:null}],rows:['Pages','Mobile-friendly design','Basic SEO setup','Domain and hosting setup','Support after launch'].map(f=>({f,v:['','','']})),rec:1};
+const hasCmp=c=>!!(c&&Array.isArray(c.opts)&&c.opts.length);
+const cmpStart=()=>JSON.parse(JSON.stringify(hasCmp(S.settings.cmpDefault)?S.settings.cmpDefault:CMP0));
+function cmpEditor(c){const n=c.opts.length;
+ return `<input id="cmpTitle" aria-label="Table title" placeholder="Compare packages" value="${esc(c.title)}"><div class="tw"><table class="cmped"><thead><tr><th>Feature</th>${c.opts.map((o,j)=>`<th><input class="on" aria-label="Package ${j+1} name" placeholder="Package ${j+1}" value="${esc(o.n)}"></th>`).join('')}<th></th></tr></thead><tbody>
+ <tr><td class="meta">Price</td>${c.opts.map((o,j)=>`<td><input class="op" type="number" step="0.01" inputmode="decimal" aria-label="Package ${j+1} price" placeholder="0.00" value="${esc(o.p??'')}"></td>`).join('')}<td></td></tr>
+ ${c.rows.map((r,i)=>`<tr class="cr"><td><input class="rf" aria-label="Feature ${i+1}" placeholder="Feature" value="${esc(r.f)}"></td>${c.opts.map((o,j)=>`<td><input class="rv" aria-label="Feature ${i+1}, package ${j+1}" placeholder="—" value="${esc((r.v||[])[j]??'')}"></td>`).join('')}<td><button type="button" class="ghost" data-act="cmp-delrow" data-i="${i}" aria-label="Remove feature ${i+1}">✕</button></td></tr>`).join('')}
+ <tr><td></td>${c.opts.map((o,j)=>`<td><label class="crl"><input type="checkbox" class="crec"${c.rec===j?' checked':''}> Recommended</label>${n>1?`<button type="button" class="ghost" data-act="cmp-delcol" data-i="${j}" aria-label="Remove package ${j+1}">Remove</button>`:''}</td>`).join('')}<td></td></tr></tbody></table></div>
+ <div class="row"><button type="button" class="ghost" data-act="cmp-addrow">Add feature</button>${n<4?'<button type="button" class="ghost" data-act="cmp-addcol">Add package</button>':''}<button type="button" class="ghost" data-act="cmp-default">Use as default</button></div><p class="meta">Type yes for a tick. Leave a cell empty for not included. Use as default makes new quotations start with this table.</p>`}
+function readCmp(){const b=$('#cmpBox');if(!b)return null;const v=s=>[...b.querySelectorAll(s)].map(e=>e.value.trim());const names=v('.on'),prices=v('.op');
+ return{title:$('#cmpTitle').value.trim(),opts:names.map((n,j)=>({n,p:prices[j]===''?null:Number(prices[j])})),rows:[...b.querySelectorAll('tr.cr')].map(tr=>({f:tr.querySelector('.rf').value.trim(),v:[...tr.querySelectorAll('.rv')].map(e=>e.value.trim())})),rec:[...b.querySelectorAll('.crec')].findIndex(e=>e.checked)}}
+const setCmp=c=>{$('#cmpBox').innerHTML=cmpEditor(c)};
+const tick=v=>/^(yes|y|ya|ok|✓|✔|true)$/i.test(v)?'<span aria-label="Included">✓</span>':!v||/^(no|n|-|–|—|x|✕)$/i.test(v)?'<span class="no" aria-label="Not included">—</span>':esc(v);
+function cmpHtml(c){const rc=j=>j===c.rec?' class="rec"':'';
+ return `<div class="pblk"><p class="lab">${esc(c.title||'Compare packages')}</p><div class="tw"><table class="cmpt"><thead><tr><th>Feature</th>${c.opts.map((o,j)=>`<th${rc(j)}>${j===c.rec?'<span class="rtag">Recommended</span>':''}${esc(o.n)}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r=>`<tr><td>${esc(r.f)}</td>${c.opts.map((o,j)=>`<td${rc(j)}>${tick((r.v||[])[j]||'')}</td>`).join('')}</tr>`).join('')}${c.opts.some(o=>o.p!=null)?`<tr class="cp"><td>Price</td>${c.opts.map((o,j)=>`<td${rc(j)}>${o.p!=null?esc(money(o.p)):'—'}</td>`).join('')}</tr>`:''}</tbody></table></div></div>`}
 function field(f,v){const id='f_'+f.k,val=v[f.k];let inp;
  if(f.t==='head')return `<h4 class="full fh">${esc(f.l)}</h4>`;
  if(f.t==='items')return `<div class="fld full"><span>${esc(f.l)}</span><div id="${id}" class="items"><div class="itm ih" aria-hidden="true"><span>Description</span><span>Qty</span><span>Unit price</span><span></span></div>${(Array.isArray(val)&&val.length?val:[{q:1}]).map(lineRow).join('')}</div><div class="row"><button type="button" class="ghost" data-act="add-line">Add line</button><span class="sp" id="itemsTotal" style="align-self:center;text-align:right"></span></div></div>`;
+ if(f.t==='cmp')return `<div class="fld full"><span>${esc(f.l)}</span><div id="cmpBox" class="items">${cmpEditor(hasCmp(val)?val:cmpStart())}</div></div>`;
  if(f.t==='chk')return `<label class="chk"><input type="checkbox" id="${id}"${val?' checked':''}> ${esc(f.l)}</label>`;
  if(f.t==='sel')inp=`<select id="${id}">${f.o.map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
  else if(f.t==='client')inp=`<select id="${id}"><option value="">None</option>${[...S.clients].sort(byName).map(c=>`<option value="${esc(c.id)}"${c.id===val?' selected':''}>${esc(c.name)}</option>`).join('')}</select>`;
@@ -322,7 +353,7 @@ function field(f,v){const id='f_'+f.k,val=v[f.k];let inp;
  else inp=`<input id="${id}" type="${{num:'number',date:'date',month:'month'}[f.t]||'text'}"${f.t==='num'?' step="0.01" min="0" inputmode="decimal"':''} value="${esc(val)}" placeholder="${esc(f.ph||'')}">`;
  return `<label class="fld${f.t==='area'?' full':''}" for="${id}"><span>${esc(f.l)}${f.req?' *':''}</span>${inp}</label>`;
 }
-const dlg=$('#dlg');$('#dlgBody').addEventListener('input',updTotal);dlg.addEventListener('close',()=>document.body.append($('#toast')));
+const dlg=$('#dlg');$('#dlgBody').addEventListener('change',e=>{if(e.target.matches('.crec')&&e.target.checked)for(const x of document.querySelectorAll('#cmpBox .crec'))if(x!==e.target)x.checked=false});$('#dlgBody').addEventListener('input',updTotal);dlg.addEventListener('close',()=>document.body.append($('#toast')));
 function openForm(title,fields,vals,save,del){onSave=save;onDel=del||null;delArm=false;curFields=fields;
  $('#dlgBody').innerHTML=`<h2>${esc(title)}</h2><div class="grid2" style="margin-top:14px">${fields.map(f=>field(f,vals||{})).join('')}</div>`;
  $('#dlgDel').hidden=!del;$('#dlgDel').textContent='Delete';$('#dlgSave').hidden=false;$('#dlgCancel').textContent='Cancel';dlg.showModal()}
@@ -330,7 +361,7 @@ function openInfo(title,html){onSave=null;onDel=null;curFields=[];
  $('#dlgBody').innerHTML=`<h2 style="margin-bottom:14px">${esc(title)}</h2>${html}`;
  $('#dlgDel').hidden=true;$('#dlgSave').hidden=true;$('#dlgCancel').textContent='Close';dlg.showModal()}
 $('#dform').addEventListener('submit',async e=>{e.preventDefault();if(!onSave){dlg.close();return}
- const o={};for(const f of curFields){if(f.t==='items'){o.items=readLines();continue}const el=$('#f_'+f.k);if(!el)continue;o[f.k]=f.t==='chk'?el.checked:f.t==='num'?(el.value===''?null:Number(el.value)):el.value.trim()}
+ const o={};for(const f of curFields){if(f.t==='items'){o.items=readLines();continue}if(f.t==='cmp'){o.cmp=readCmp();continue}const el=$('#f_'+f.k);if(!el)continue;o[f.k]=f.t==='chk'?el.checked:f.t==='num'?(el.value===''?null:Number(el.value)):el.value.trim()}
  const miss=curFields.find(f=>f.req&&!o[f.k]);if(miss){toast(miss.l+' is required');$('#f_'+miss.k).focus();return}
  const b=$('#dlgSave');b.disabled=true;try{await onSave(o);dlg.close()}catch(err){toast(errMsg(err))}finally{b.disabled=false}});
 
@@ -415,8 +446,9 @@ function docSave(o){if(!o.items.length)throw{message:'Add at least one item with
 function editInv(i,cid){if(!S.clients.length&&!i){toast('Add a client first');return}const id=i&&i.id;
  openForm(i?'Edit invoice '+(i.no||''):'New invoice',F.inv,i?{...i,date:docDate(i),items:lines(i),taxRate:calc(i).rate||''}:{clientId:cid||'',period:month,date:TODAY,due:addD(TODAY,terms()),taxRate:S.settings.taxRate??''},async o=>{need();docSave(o);if(id)await col('invoices').doc(id).update(o);else await col('invoices').doc().set({...o,no:nextNo('INV',o.date),status:'unpaid',created:TODAY});toast('Invoice saved')},id&&(async()=>{need();await col('invoices').doc(id).delete();toast('Invoice deleted')}));updTotal()}
 // Quotations live in the invoices collection with kind:'quote', like income entries.
-function editQuote(q,cid){if(!S.clients.length&&!q){toast('Add a client first');return}const id=q&&q.id;
- openForm(q?'Edit quotation '+(q.no||''):'New quotation',F.quote,q?{...q,items:lines(q),taxRate:calc(q).rate||''}:{clientId:cid||'',status:'Draft',date:TODAY,validUntil:addD(TODAY,qDays()),taxRate:S.settings.taxRate??''},async o=>{need();docSave(o);if(id)await col('invoices').doc(id).update(o);else await col('invoices').doc().set({...o,kind:'quote',no:nextNo('QT',o.date),created:TODAY});toast('Quotation saved')},id&&(async()=>{need();await col('invoices').doc(id).delete();toast('Quotation deleted')}));updTotal()}
+function editQuote(q,cid,cmpOn){if(!S.clients.length&&!q){toast('Add a client first');return}const id=q&&q.id;
+ openForm(q?'Edit quotation '+(q.no||''):'New quotation',F.quote,q?{...q,items:lines(q),taxRate:calc(q).rate||'',cmpOn:cmpOn??q.cmpOn}:{clientId:cid||'',status:'Draft',date:TODAY,validUntil:addD(TODAY,qDays()),taxRate:S.settings.taxRate??'',cmpOn:!!cmpOn},async o=>{need();o.cmp.rows=o.cmp.rows.filter(r=>r.f||r.v.some(Boolean));if(o.cmpOn&&!o.cmp.opts.some(x=>x.n))throw{message:'Give at least one package in the comparison table a name.'};docSave(o);if(id)await col('invoices').doc(id).update(o);else await col('invoices').doc().set({...o,kind:'quote',no:nextNo('QT',o.date),created:TODAY});toast('Quotation saved')},id&&(async()=>{need();await col('invoices').doc(id).delete();toast('Quotation deleted')}));updTotal();
+ const sync=()=>{$('#cmpBox').closest('.fld').hidden=!$('#f_cmpOn').checked};$('#f_cmpOn').addEventListener('change',sync);sync()}
 async function toInvoice(q){need();if(q.invoiceId&&S.invoices.some(i=>i.id===q.invoiceId))return openDoc('inv',q.invoiceId);
  const nid=newId(),{L,rate,total}=calc(q);
  await col('invoices').doc(nid).set({clientId:q.clientId,items:L,taxRate:rate,amount:total,item:summary(L),notes:q.notes||'',period:THIS,date:TODAY,due:addD(TODAY,terms()),status:'unpaid',created:TODAY,no:nextNo('INV',TODAY),quoteId:q.id});
@@ -430,7 +462,7 @@ async function openDoc(kind,id){const find=()=>(kind==='quote'?S.quotes:S.invoic
  $('#doc').hidden=false;$('#doc').scrollTop=0;document.body.classList.add('docmode');$('header').inert=$('main').inert=true;$('#docClose').focus()}
 function closeDoc(){if(!docCur)return;docCur=null;$('#doc').hidden=true;document.body.classList.remove('docmode');$('header').inert=$('main').inert=false;document.title=docTitle;if(docRet&&docRet.isConnected)docRet.focus()}
 function renderDoc(){if(!docCur)return;const d=curDoc();if(!d){closeDoc();return}const q=docCur.kind==='quote',s=S.settings;
- document.title=`${d.no||''} ${cName(d.clientId)}`.trim();$('#docHint').hidden=!!s.bizName&&(q||!!s.bankAcc);$('#paper').innerHTML=paperHtml(d,q)}
+ document.title=`${d.no||''} ${cName(d.clientId)}`.trim();$('#docHint').hidden=!!s.bizName&&(q||!!s.bankAcc);const cb=$('#docCmp');cb.hidden=!q;cb.textContent='Comparison table: '+(d.cmpOn&&hasCmp(d.cmp)?'On':'Off');cb.setAttribute('aria-pressed',String(!!(d.cmpOn&&hasCmp(d.cmp))));$('#paper').innerHTML=paperHtml(d,q)}
 function paperHtml(d,q){const c=client(d.clientId)||{},s=S.settings,{L,rate,sub,tax,total}=calc(d),br=v=>esc(v).replace(/\n/g,'<br>');
  const biz=[s.bizReg&&'Reg. no. '+s.bizReg,s.bizAddress,[s.bizEmail,s.bizPhone].filter(Boolean).join(' · ')].filter(Boolean).join('\n');
  const to=[c.contact,c.address,[c.email,c.phone].filter(Boolean).join(' · ')].filter(Boolean).join('\n');
@@ -440,6 +472,7 @@ function paperHtml(d,q){const c=client(d.clientId)||{},s=S.settings,{L,rate,sub,
  <div class="pto"><p class="lab">${q?'Prepared for':'Bill to'}</p><p><b>${esc(c.name||'Deleted client')}</b>${to?'<br>'+br(to):''}</p></div>
  <table><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead><tbody>${L.map(l=>`<tr><td>${br(l.d)}</td><td class="num">${esc(l.q)}</td><td class="num">${esc(money(l.p))}</td><td class="num">${esc(money((Number(l.q)||0)*(Number(l.p)||0)))}</td></tr>`).join('')}</tbody></table>
  <table class="ptot"><tbody>${rate?`<tr><td>Subtotal</td><td class="num">${esc(money(sub))}</td></tr><tr><td>${esc((s.taxLabel||'Tax')+' '+rate+'%')}</td><td class="num">${esc(money(tax))}</td></tr>`:''}<tr class="gt"><td>Total</td><td class="num">${esc(money(total))}</td></tr></tbody></table>
+ ${q&&d.cmpOn&&hasCmp(d.cmp)?cmpHtml(d.cmp):''}
  ${!q&&d.status==='paid'?`<p class="paid">Paid in full on ${esc(fmtD(d.paidOn))}${d.method?' by '+esc(d.method):''}. Thank you.</p>`:''}
  ${!q&&d.status!=='paid'&&bank?`<div class="pblk"><p class="lab">How to pay</p><p>${br(bank)}<br>Please use <b>${esc(d.no||'')}</b> as the payment reference.</p></div>`:''}
  ${d.notes?`<div class="pblk"><p class="lab">Notes</p><p>${br(d.notes)}</p></div>`:''}
@@ -481,6 +514,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'doc-close':closeDoc();break;
   case 'doc-print':print();break;
   case 'doc-edit':{const d=curDoc();if(d)(docCur.kind==='quote'?editQuote:editInv)(d);break}
+  case 'doc-cmp':{const d=curDoc();if(!d)break;if(!hasCmp(d.cmp)){editQuote(d,null,true);break}need();b.disabled=true;await col('invoices').doc(d.id).update({cmpOn:!d.cmpOn});b.disabled=false;toast(d.cmpOn?'Comparison table hidden':'Comparison table shown');break}
+  case 'cmp-addrow':{const c=readCmp();c.rows.push({f:'',v:c.opts.map(()=>'')});setCmp(c);[...document.querySelectorAll('#cmpBox .rf')].pop().focus();break}
+  case 'cmp-delrow':{const c=readCmp();c.rows.splice(+b.dataset.i,1);setCmp(c);break}
+  case 'cmp-addcol':{const c=readCmp();if(c.opts.length<4){c.opts.push({n:'',p:null});c.rows.forEach(r=>r.v.push(''))}setCmp(c);[...document.querySelectorAll('#cmpBox .on')].pop().focus();break}
+  case 'cmp-delcol':{const c=readCmp(),j=+b.dataset.i;c.opts.splice(j,1);c.rows.forEach(r=>r.v.splice(j,1));c.rec=c.rec===j?-1:c.rec>j?c.rec-1:c.rec;setCmp(c);break}
+  case 'cmp-default':{need();const c=readCmp();c.rows=c.rows.filter(r=>r.f||r.v.some(Boolean));b.disabled=true;await db.doc('settings/main').set({...S.settings,cmpDefault:c});b.disabled=false;toast('New quotations will start with this table');break}
   case 'doc-msg':docMsg(curDoc());break;
   case 'add-line':{const w=$('#f_items');w.insertAdjacentHTML('beforeend',lineRow({q:1}));w.lastElementChild.querySelector('.d').focus();break}
   case 'del-line':{const row=b.closest('.itm');if(document.querySelectorAll('#f_items .itm:not(.ih)').length>1)row.remove();else row.querySelectorAll('input').forEach(x=>x.value=x.classList.contains('q')?1:'');updTotal();break}
@@ -492,7 +531,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'gen':b.disabled=true;await generate();b.disabled=false;break;
   case 'csv':csv();break;
   case 'copy':await copy();break;
-  case 'settings':openForm('Settings',F.settings,S.settings,async o=>{need();await db.doc('settings/main').set(o);toast('Settings saved')});break;
+  case 'settings':openForm('Settings',F.settings,S.settings,async o=>{need();await db.doc('settings/main').set({...S.settings,...o});toast('Settings saved')});break;
   case 'close':dlg.close();break;
   case 'signout':await sb.auth.signOut();break;
   case 'backup':backup();break;
